@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { LP_SERVICES } from '../../data/lp/catalog';
 import { LP_FORM_DEFAULTS } from '../../data/lp/defaults';
+import { normalizeInstagramHandle } from '../../lib/growth/contact/validators';
 import { readAttribution } from '../../lib/attribution';
 import { getTurnstileToken, HONEYPOT_FIELD, HONEYPOT_STYLE, preloadTurnstile } from '../../lib/growth/turnstile-client';
 import { Button } from '../ui/Button';
@@ -43,6 +44,7 @@ export function LpLeadForm({
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [website, setWebsite] = useState('');
+  const [instagram, setInstagram] = useState('');
   const [companySize, setCompanySize] = useState('');
   const [selected, setSelected] = useState<string[]>(interests);
   const [budget, setBudget] = useState('');
@@ -87,6 +89,9 @@ export function LpLeadForm({
       if (website.trim() && !/^https?:\/\/.+\..+/i.test(website.trim()) && !/^[^\s]+\.[^\s]+$/.test(website.trim())) {
         return 'El sitio web no parece una dirección válida.';
       }
+      if (instagram.trim() && !normalizeInstagramHandle(instagram)) {
+        return 'El usuario de Instagram no parece válido.';
+      }
     }
     if (index === 1) {
       if (!companySize) return 'Elige el tamaño de la empresa.';
@@ -117,6 +122,7 @@ export function LpLeadForm({
     setSending(true);
     const utm = readAttribution();
     const site = website.trim();
+    const handle = normalizeInstagramHandle(instagram);
     try {
       const turnstileToken = await getTurnstileToken();
       const response = await fetch('/api/contact', {
@@ -132,6 +138,7 @@ export function LpLeadForm({
           email: email.trim(),
           phone: phone.trim(),
           website: site ? (site.startsWith('http') ? site : `https://${site}`) : undefined,
+          instagram: handle,
           services: selected,
           budget: budget || undefined,
           project: scenario || undefined,
@@ -196,7 +203,10 @@ export function LpLeadForm({
             <TextField label="Email" name="email" type="email" autoComplete="email" placeholder="tu@empresa.com" value={email} onChange={(event) => setEmail(event.target.value)} required />
             <TextField label="Celular" name="phone" type="tel" autoComplete="tel" inputMode="tel" placeholder="+52 999 000 0000" value={phone} onChange={(event) => setPhone(event.target.value)} required />
           </div>
-          <TextField label="Sitio web (opcional)" name="website" type="url" inputMode="url" autoComplete="url" placeholder="https://tuempresa.com" value={website} onChange={(event) => setWebsite(event.target.value)} />
+          <div className="grid gap-3 sm:grid-cols-2">
+            <TextField label="Sitio web (opcional)" name="website" type="url" inputMode="url" autoComplete="url" placeholder="https://tuempresa.com" value={website} onChange={(event) => setWebsite(event.target.value)} />
+            <TextField label="Instagram (opcional)" name="instagram" autoComplete="off" placeholder="@tuempresa" value={instagram} onChange={(event) => setInstagram(event.target.value)} />
+          </div>
         </div>
       ) : null}
 

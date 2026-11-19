@@ -10,6 +10,7 @@ export type ContactLeadInput = {
   email?: string;
   phone?: string;
   website?: string;
+  instagram?: string;
   company?: string;
   services?: unknown;
   budget?: string;
@@ -28,6 +29,7 @@ export type ContactLead = {
   email: string;
   phone?: string;
   website?: string;
+  instagram?: string;
   company?: string;
   services: string[];
   budget?: string;
@@ -43,6 +45,28 @@ function text(value: unknown, max: number): string | undefined {
   if (typeof value !== 'string') return undefined;
   const trimmed = value.trim();
   return trimmed ? trimmed.slice(0, max) : undefined;
+}
+
+const INSTAGRAM_HANDLE = /^(?!.*\.\.)(?!\.)(?!.*\.$)[A-Za-z0-9._]{1,30}$/;
+
+/** Profile handle, or undefined when the value is empty or not a username. Accepts @handle and instagram.com URLs. */
+export function normalizeInstagramHandle(value: unknown): string | undefined {
+  if (typeof value !== 'string') return undefined;
+  let raw = value.trim();
+  if (!raw) return undefined;
+
+  if (/instagram\.com/i.test(raw)) {
+    try {
+      const url = new URL(/^https?:\/\//i.test(raw) ? raw : `https://${raw}`);
+      raw = url.pathname.split('/').filter(Boolean)[0] ?? '';
+      if (/^(p|reel|reels|stories|explore|accounts|direct|tv)$/i.test(raw)) return undefined;
+    } catch {
+      return undefined;
+    }
+  }
+
+  raw = raw.replace(/^@+/, '').replace(/\/+$/, '');
+  return INSTAGRAM_HANDLE.test(raw) ? raw : undefined;
 }
 
 export function validateContactLead(input: ContactLeadInput): ContactLead {
@@ -62,6 +86,12 @@ export function validateContactLead(input: ContactLeadInput): ContactLead {
     throw new AppError('El teléfono no parece válido.', { statusCode: 400, code: 'INVALID_PHONE' });
   }
 
+  const instagramInput = text(input.instagram, 200);
+  const instagram = normalizeInstagramHandle(input.instagram);
+  if (instagramInput && !instagram) {
+    throw new AppError('El usuario de Instagram no parece válido.', { statusCode: 400, code: 'INVALID_INSTAGRAM' });
+  }
+
   const services = Array.isArray(input.services)
     ? input.services
         .map((item) => text(item, 80))
@@ -76,6 +106,7 @@ export function validateContactLead(input: ContactLeadInput): ContactLead {
     email,
     phone,
     website: text(input.website, 300),
+    instagram,
     company: text(input.company, 120),
     services,
     budget: text(input.budget, 80),
