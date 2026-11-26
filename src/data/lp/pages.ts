@@ -274,7 +274,7 @@ export function localLpPages(): LpPage[] {
       description: 'Doce servicios, un solo equipo y una estrategia que los hace trabajar juntos.',
       nav: nav(),
       calendar: LP_CALENDAR_DEFAULTS,
-      picker: servicePicker(true),
+      picker: servicePicker(false),
       sections: [
         hero({
           title: 'Todo tu marketing, conectado a un mismo objetivo.',
@@ -299,7 +299,7 @@ export function localLpPages(): LpPage[] {
       description: 'Diseñamos la estrategia según cómo decide tu cliente, cuánto tarda en comprar y dónde busca.',
       nav: nav(),
       calendar: LP_CALENDAR_DEFAULTS,
-      picker: industryPicker(true),
+      picker: industryPicker(false),
       sections: [
         hero({
           title: 'Cada industria compra distinto. Tu marketing también debería.',

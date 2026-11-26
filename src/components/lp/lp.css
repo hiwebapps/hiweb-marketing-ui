@@ -183,6 +183,32 @@
   background: rgba(17, 17, 17, 0.62);
 }
 
+/* 44px tap target: Clarity showed visitors missing the bare × on mobile. */
+.lp-dialog__close {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: -0.375rem -0.375rem 0 0;
+  border-radius: 999px;
+  background: rgba(17, 17, 17, 0.06);
+  font-size: 1.75rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.lp-dialog__close:hover {
+  background: rgba(17, 17, 17, 0.12);
+}
+
+.lp-dialog__close:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
 .lp-dialog--calendar {
   width: min(960px, calc(100vw - 24px));
 }

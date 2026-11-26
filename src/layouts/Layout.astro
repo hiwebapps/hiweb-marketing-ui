@@ -77,6 +77,9 @@ const hideFromIndex = forceNoIndex || shouldNoIndex(Astro.url.hostname);
 const trackVisits = !staging && !shouldNoIndex(Astro.url.hostname);
 const GTM_ID = 'GTM-W3D8LHVV';
 const CLARITY_ID = 'ldracdhqpf';
+// Ad visitors (mostly Facebook's in-app browser) often leave within seconds. If Clarity waits
+// for the page to go idle, it never uploads the page snapshot and the recording plays blank.
+const CLARITY_EARLY = /^\/ads(\/|$)/.test(Astro.url.pathname);
 function toAbsolute(value: string) {
 	if (value.startsWith('http://') || value.startsWith('https://')) return value;
 	const path = value.startsWith('/') ? value : `/${value}`;
@@ -115,9 +118,21 @@ const jsonLdItems = rawJsonLd.map((item) => {
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width" />
 		{trackVisits && (
-			<script is:inline define:vars={{ GTM_ID, CLARITY_ID }}>
+			<script is:inline define:vars={{ GTM_ID, CLARITY_ID, CLARITY_EARLY }}>
 				(function() {
 					var loaded = false;
+					var clarityLoaded = false;
+					function loadClarity() {
+						if (clarityLoaded) return;
+						clarityLoaded = true;
+						(function(c,l,a,r,i,t,y){
+							c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+							t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+							y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+						})(window,document,"clarity","script",CLARITY_ID);
+					}
+					if (CLARITY_EARLY) loadClarity();
+
 					function loadAnalytics() {
 						if (loaded) return;
 						loaded = true;
@@ -131,11 +146,7 @@ const jsonLdItems = rawJsonLd.map((item) => {
 						'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 						})(window,document,'script','dataLayer',GTM_ID);
 
-						(function(c,l,a,r,i,t,y){
-							c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-							t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-							y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-						})(window,document,"clarity","script",CLARITY_ID);
+						loadClarity();
 					}
 
 					['scroll', 'touchstart', 'pointerdown', 'keydown'].forEach(function(ev) {

@@ -72,7 +72,7 @@ export function LpChrome({ picker, autoOpen = false, calendarCopy, calendar, sit
               <h2 id="lp-cal-title" className="font-display text-2xl font-medium tracking-[-0.03em]">{calendarCopy.title}</h2>
               <p className="mt-1 text-sm text-muted">{calendarCopy.description}</p>
             </div>
-            <button type="button" className="text-2xl leading-none" aria-label="Cerrar" onClick={() => calendarRef.current?.close()}>×</button>
+            <button type="button" className="lp-dialog__close" aria-label="Cerrar" onClick={() => calendarRef.current?.close()}>×</button>
           </div>
           <CalendarTool copy={calendar} site={site} embedded successHref="/gracias?origen=agenda" />
         </div>
@@ -86,7 +86,7 @@ export function LpChrome({ picker, autoOpen = false, calendarCopy, calendar, sit
                 <h2 id="lp-picker-title" className="font-display text-2xl font-medium tracking-[-0.03em]">{picker.title}</h2>
                 <p className="mt-1 text-sm text-muted">{picker.subtitle}</p>
               </div>
-              <button type="button" className="text-2xl leading-none" aria-label="Cerrar" onClick={() => pickerRef.current?.close()}>×</button>
+              <button type="button" className="lp-dialog__close" aria-label="Cerrar" onClick={() => pickerRef.current?.close()}>×</button>
             </div>
             <div className="lp-picker-grid">
               {picker.options.map((option) => (
