@@ -1,10 +1,10 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type { NetworkCopy, NetworkLocale } from '../../data/network';
 import { readAttribution } from '../../lib/attribution';
 import { getTurnstileToken, HONEYPOT_FIELD, HONEYPOT_STYLE } from '../../lib/growth/turnstile-client';
-import { Button, Checkbox, SelectField, TextArea, TextField } from '../ui';
+import { Badge, Button, Checkbox, SelectField, TextArea, TextField } from '../ui';
 import { SectionBand } from './primitives/SectionBand';
-import { SectionHeader } from './primitives/SectionHeader';
+import './NetworkApply.css';
 
 type Category = 'influencer' | 'blogger' | 'modelo';
 
@@ -90,27 +90,24 @@ function ChoiceGrid({
   onToggle: (value: string) => void;
 }) {
   return (
-    <ul className="grid gap-3 sm:grid-cols-2">
+    <ul className="network-apply__choices">
       {options.map((option) => {
         const value = option.id ?? option.value ?? '';
         const on = selected.includes(value);
         return (
           <li key={value}>
-            <button
-              type="button"
-              aria-pressed={on}
-              onClick={() => onToggle(value)}
-              className={[
-                'h-full w-full rounded-2xl border p-4 text-left transition-colors',
-                on ? 'border-ink bg-ink text-canvas' : 'border-border bg-canvas text-ink hover:border-border-strong',
-              ].join(' ')}
-            >
-              <span className="block font-sans text-sm font-semibold">{option.title ?? option.label}</span>
-              {option.description ? (
-                <span className={['mt-1 block text-sm', on ? 'text-canvas/70' : 'text-muted'].join(' ')}>
-                  {option.description}
-                </span>
-              ) : null}
+            <button type="button" aria-pressed={on} className="network-apply__choice" onClick={() => onToggle(value)}>
+              <span className="network-apply__box" aria-hidden="true">
+                {on ? (
+                  <svg viewBox="0 0 12 12" width="12" height="12" fill="none">
+                    <path d="M2 6.2 4.6 9 10 3" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                ) : null}
+              </span>
+              <span>
+                <strong>{option.title ?? option.label}</strong>
+                {option.description ? <span>{option.description}</span> : null}
+              </span>
             </button>
           </li>
         );
@@ -131,6 +128,8 @@ export function NetworkApply({ copy, locale }: NetworkApplyProps) {
   const [error, setError] = useState('');
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
+  const [ready, setReady] = useState(false);
+  const storageKey = `hiweb-network-apply-${locale}`;
 
   const steps = useMemo(() => {
     return form.steps.filter((item) => {
@@ -141,7 +140,31 @@ export function NetworkApply({ copy, locale }: NetworkApplyProps) {
     });
   }, [draft.categories, form.steps]);
 
-  const current = steps[step];
+  const current = steps[Math.min(step, Math.max(steps.length - 1, 0))];
+  const progress = Math.round(((Math.min(step, steps.length - 1) + 1) / steps.length) * 100);
+
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(storageKey);
+      if (raw) {
+        const saved = JSON.parse(raw) as { draft?: Partial<Draft>; step?: number };
+        if (saved.draft) setDraft({ ...EMPTY, ...saved.draft });
+        if (typeof saved.step === 'number') setStep(saved.step);
+      }
+    } catch {
+      /* ignore a broken draft */
+    }
+    setReady(true);
+  }, [storageKey]);
+
+  useEffect(() => {
+    if (!ready || sent) return;
+    localStorage.setItem(storageKey, JSON.stringify({ draft, step }));
+  }, [ready, sent, draft, step, storageKey]);
+
+  useEffect(() => {
+    if (step > steps.length - 1) setStep(Math.max(0, steps.length - 1));
+  }, [step, steps.length]);
 
   function set<K extends keyof Draft>(key: K, value: Draft[K]) {
     setDraft((prev) => ({ ...prev, [key]: value }));
@@ -229,6 +252,7 @@ export function NetworkApply({ copy, locale }: NetworkApplyProps) {
         }),
       });
       if (!response.ok) throw new Error('send');
+      localStorage.removeItem(storageKey);
       setSent(true);
     } catch {
       setError(form.errors.send);
@@ -250,29 +274,32 @@ export function NetworkApply({ copy, locale }: NetworkApplyProps) {
     setStep((value) => value + 1);
   }
 
+  const stepLabel = locale === 'en'
+    ? `Step ${Math.min(step, steps.length - 1) + 1} of ${steps.length}`
+    : `Paso ${Math.min(step, steps.length - 1) + 1} de ${steps.length}`;
+
   return (
-    <SectionBand id="unete" tone="surface">
-      <SectionHeader
-        eyebrow={locale === 'en' ? 'Apply' : 'Registro'}
-        title={form.title}
-        description={form.description}
-        badgeVariant="lime"
-        split={false}
-      />
+    <SectionBand id="unete" tone="ink" className="network-apply">
+      <div className="network-apply__grid">
+        <div className="network-apply__intro">
+          <Badge variant="lime">{locale === 'en' ? 'Apply' : 'Registro'}</Badge>
+          <h2 className="hw-section-title network-apply__title">{form.title}</h2>
+          <p className="network-apply__lead">{form.description}</p>
+        </div>
 
       {sent ? (
-        <div className="mt-10 max-w-xl rounded-2xl border border-border bg-canvas p-8">
-          <h3 className="font-display text-2xl tracking-tight text-ink">{form.sentTitle}</h3>
-          <p className="mt-3 text-muted">{form.sentBody}</p>
-          <div className="mt-6">
-            <Button href="#inicio" variant="primary">
+        <div className="network-apply__card">
+          <h3 className="network-apply__step">{form.sentTitle}</h3>
+          <p className="network-apply__note">{form.sentBody}</p>
+          <div className="network-apply__footer">
+            <Button href="#inicio" variant="secondary" glow={false}>
               {form.sentCta}
             </Button>
           </div>
         </div>
       ) : (
         <form
-          className="mt-10 max-w-3xl"
+          className="network-apply__card"
           onSubmit={(event) => {
             event.preventDefault();
             next();
@@ -285,14 +312,18 @@ export function NetworkApply({ copy, locale }: NetworkApplyProps) {
             </label>
           </div>
 
-          <p className="font-display text-xs font-medium tracking-[0.14em] text-muted uppercase">
-            {locale === 'en' ? `Step ${step + 1} of ${steps.length}` : `Paso ${step + 1} de ${steps.length}`}
-          </p>
-          <h3 className="mt-2 font-display text-2xl tracking-tight text-ink">{current?.title}</h3>
-          {current?.note ? <p className="mt-2 text-sm text-muted">{current.note}</p> : null}
-          {current?.id === 'datos' ? <p className="mt-2 text-sm text-muted">{form.privateNote}</p> : null}
+          <div className="network-apply__progress-row">
+            <span>{stepLabel}</span>
+            <span>{progress}%</span>
+          </div>
+          <div className="network-apply__track" aria-hidden="true">
+            <span className="network-apply__fill" style={{ width: `${progress}%` }} />
+          </div>
+          <h3 className="network-apply__step">{current?.title}</h3>
+          {current?.note ? <p className="network-apply__note">{current.note}</p> : null}
+          {current?.id === 'datos' ? <p className="network-apply__note">{form.privateNote}</p> : null}
 
-          <div className="mt-6 grid gap-4">
+          <div className="network-apply__fields">
             {current?.id === 'tipo' ? (
               <ChoiceGrid
                 options={form.categories}
@@ -397,7 +428,7 @@ export function NetworkApply({ copy, locale }: NetworkApplyProps) {
             {current?.id === 'final' ? (
               <div className="grid gap-4">
                 {form.consent.map((item) => (
-                  <div key={item.id} className="rounded-2xl border border-border bg-canvas p-4">
+                  <div key={item.id} className="rounded-2xl border border-white/15 p-4">
                     <Checkbox
                       label={item.label}
                       checked={draft[item.id]}
@@ -417,23 +448,25 @@ export function NetworkApply({ copy, locale }: NetworkApplyProps) {
           </div>
 
           {error ? (
-            <p className="mt-4 text-sm text-rose-600" role="alert">
+            <p className="network-apply__error" role="alert">
               {error}
             </p>
           ) : null}
 
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="network-apply__footer">
             {step > 0 ? (
-              <Button type="button" variant="secondary" onClick={() => { setError(''); setStep((value) => value - 1); }}>
+              <Button type="button" variant="secondary" glow={false} onClick={() => { setError(''); setStep((value) => value - 1); }}>
                 {form.back}
               </Button>
             ) : null}
-            <Button type="submit" variant="primary" disabled={sending}>
+            <Button type="submit" variant="secondary" glow={false} disabled={sending}>
               {sending ? form.sending : step >= steps.length - 1 ? form.submit : form.next}
             </Button>
           </div>
+          <p className="network-apply__saved">{form.saved}</p>
         </form>
       )}
+      </div>
     </SectionBand>
   );
 }

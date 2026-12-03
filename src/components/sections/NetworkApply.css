@@ -1,0 +1,209 @@
+.network-apply {
+  background: var(--color-ink);
+  color: var(--color-hiweb-light);
+}
+
+.network-apply__grid {
+  display: grid;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .network-apply__grid {
+    grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+    gap: 4rem;
+  }
+
+  .network-apply__intro {
+    position: sticky;
+    top: 7rem;
+  }
+}
+
+.network-apply__title {
+  margin-top: 1.25rem;
+  color: var(--color-hiweb-light);
+  max-width: 11em;
+}
+
+.network-apply__lead {
+  margin-top: 1.25rem;
+  max-width: 36rem;
+  color: rgba(245, 245, 245, 0.72);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.network-apply__card {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 1.25rem;
+  background: #161616;
+  padding: 1.5rem 1.35rem 1.15rem;
+  color-scheme: dark;
+}
+
+@media (min-width: 720px) {
+  .network-apply__card {
+    padding: 1.75rem 1.75rem 1.25rem;
+  }
+}
+
+.network-apply__progress-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.95rem;
+  color: rgba(245, 245, 245, 0.82);
+}
+
+.network-apply__track {
+  margin-top: 0.7rem;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.network-apply__fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--color-accent-purple), var(--color-accent-cyan));
+}
+
+.network-apply__step {
+  margin-top: 1.6rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 2.4vw, 2rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: var(--color-hiweb-light);
+}
+
+.network-apply__note {
+  margin-top: 0.75rem;
+  color: rgba(245, 245, 245, 0.62);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.network-apply__choices {
+  display: grid;
+  gap: 0.85rem;
+  margin-top: 1.35rem;
+  list-style: none;
+  padding: 0;
+}
+
+.network-apply__choice {
+  display: flex;
+  gap: 0.9rem;
+  width: 100%;
+  text-align: left;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 0.9rem;
+  background: transparent;
+  color: var(--color-hiweb-light);
+  padding: 0.95rem 1rem;
+  cursor: pointer;
+}
+
+.network-apply__choice:hover,
+.network-apply__choice[aria-pressed='true'] {
+  border-color: rgba(255, 255, 255, 0.42);
+}
+
+.network-apply__box {
+  flex: none;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-top: 0.15rem;
+  border: 1.5px solid rgba(255, 255, 255, 0.7);
+  border-radius: 0.25rem;
+  display: grid;
+  place-items: center;
+}
+
+.network-apply__choice[aria-pressed='true'] .network-apply__box {
+  background: var(--color-hiweb-light);
+  border-color: var(--color-hiweb-light);
+  color: var(--color-ink);
+}
+
+.network-apply__choice strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.network-apply__choice > span:last-child > span {
+  display: block;
+  margin-top: 0.15rem;
+  color: rgba(245, 245, 245, 0.62);
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+.network-apply__fields .network-apply__choices {
+  margin-top: 0;
+}
+
+.network-apply__footer > :first-child:not(:last-child) {
+  margin-right: auto;
+}
+
+.network-apply__fields {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.35rem;
+}
+
+.network-apply__card label > span.uppercase {
+  color: rgba(245, 245, 245, 0.78);
+}
+
+.network-apply__card input,
+.network-apply__card textarea,
+.network-apply__card select {
+  background-color: transparent;
+  background-repeat: no-repeat;
+  color: var(--color-hiweb-light);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.network-apply__card input::placeholder,
+.network-apply__card textarea::placeholder {
+  color: rgba(245, 245, 245, 0.4);
+}
+
+.network-apply__card .text-muted,
+.network-apply__card legend,
+.network-apply__card a {
+  color: rgba(245, 245, 245, 0.62);
+}
+
+.network-apply__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.network-apply__saved {
+  margin-top: 0.9rem;
+  color: rgba(245, 245, 245, 0.45);
+  font-size: 0.82rem;
+}
+
+.network-apply__error {
+  margin-top: 0.9rem;
+  color: #ff8a7a;
+  font-size: 0.9rem;
+}

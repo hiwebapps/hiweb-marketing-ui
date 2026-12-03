@@ -45,6 +45,7 @@ export type NetworkCopy = {
     sentBody: string;
     sentCta: string;
     optional: string;
+    saved: string;
     privateNote: string;
     privacy: string;
     privacyHref: string;
@@ -223,7 +224,7 @@ const es: NetworkCopy = {
   form: {
     title: 'Únete a la red de creadores de Hiweb',
     description:
-      'Cuéntanos quién eres y qué haces. No te pedimos tarifas ni datos bancarios: esos datos solo se solicitan cuando aceptas un proyecto.',
+      'Cuéntanos quién eres y qué haces. No te pedimos tarifas ni datos bancarios: esos datos solo se solicitan cuando aceptas un proyecto. Tu avance se guarda y puedes terminar después.',
     back: 'Atrás',
     next: 'Siguiente',
     submit: 'Enviar mi solicitud',
@@ -232,13 +233,14 @@ const es: NetworkCopy = {
     sentBody: 'Revisaremos tu perfil y te contactaremos. Gracias por tu interés en Hiweb Network.',
     sentCta: 'Volver arriba',
     optional: '(opcional)',
+    saved: 'Tu avance se guarda en este dispositivo.',
     privateNote: 'Estos datos son privados. Los usamos para contactarte y validar tu registro; no aparecen en el portafolio.',
     privacy:
       'Hiweb Marketing usará tus datos para evaluar tu registro en Hiweb Network y contactarte. Si lo autorizas, también para publicar tu perfil y enviarte propuestas. En este registro no pedimos datos de pago.',
     privacyHref: '/aviso-de-privacidad',
     privacyLink: 'Aviso de privacidad',
     steps: [
-      { id: 'tipo', title: '¿Qué eres?', note: 'Puedes elegir más de una opción.' },
+      { id: 'tipo', title: '¿Qué eres?', note: 'Puedes elegir más de una opción. Solo te preguntaremos lo que aplica a tu perfil.' },
       { id: 'datos', title: 'Sobre ti' },
       { id: 'perfil', title: 'Tu perfil', note: 'Lo que se publique en el portafolio lo revisamos contigo.' },
       { id: 'influencer', title: 'Influencer / Creador UGC' },
@@ -446,7 +448,7 @@ const en: NetworkCopy = {
   },
   form: {
     title: "Join Hiweb's creator network",
-    description: "Tell us who you are and what you create. We don't ask for rates or bank details until you accept a project.",
+    description: "Tell us who you are and what you create. We don't ask for rates or bank details until you accept a project. Your progress is saved so you can finish later.",
     back: 'Back',
     next: 'Next',
     submit: 'Send my application',
@@ -455,13 +457,14 @@ const en: NetworkCopy = {
     sentBody: "We'll review your profile and reach out. Thank you for your interest in Hiweb Network.",
     sentCta: 'Back to top',
     optional: '(optional)',
+    saved: 'Your progress is saved on this device.',
     privateNote: 'This stays private. We use it to contact you and review your application. It never shows up in the portfolio.',
     privacy:
       "Hiweb Marketing will use your information to review your application and contact you. If you consent, we'll also use it to publish your profile and send project offers. We don't ask for payment details here.",
     privacyHref: '/en/privacy-policy',
     privacyLink: 'Privacy notice',
     steps: [
-      { id: 'tipo', title: 'What do you do?', note: 'You can pick more than one.' },
+      { id: 'tipo', title: 'What do you do?', note: "You can pick more than one. We'll only ask what applies to your profile." },
       { id: 'datos', title: 'About you' },
       { id: 'perfil', title: 'Your profile', note: 'Anything that goes in the portfolio, we review with you.' },
       { id: 'influencer', title: 'Influencer / UGC creator' },
