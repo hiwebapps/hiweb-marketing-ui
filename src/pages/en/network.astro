@@ -1,0 +1,142 @@
+---
+export const prerender = true;
+
+import Layout from '../../layouts/Layout.astro';
+import FinalCta from '../../components/sections/FinalCtaBand.astro';
+import { IndustryHero } from '../../components/sections/IndustryHero';
+import { PillarGrid } from '../../components/sections/PillarGrid';
+import { ProcessPhases } from '../../components/sections/ProcessPhases';
+import { FaqSection } from '../../components/sections/FaqSection';
+import { NetworkApply } from '../../components/sections/NetworkApply';
+import { SectionBand } from '../../components/sections/primitives/SectionBand';
+import { SectionHeader } from '../../components/sections/primitives/SectionHeader';
+import { Button } from '../../components/ui';
+import { getNetworkCopy } from '../../data/network';
+import { breadcrumbSchema } from '../../lib/schema';
+
+const copy = getNetworkCopy('en');
+---
+
+<Layout
+	title={copy.metaTitle}
+	description={copy.metaDescription}
+	canonical="/en/network"
+	lang="en"
+	alternates={{ es: '/network', en: '/en/network' }}
+	jsonLd={[
+		breadcrumbSchema([
+			{ name: 'Home', href: '/en' },
+			{ name: 'Hiweb Network', href: '/en/network' },
+		]),
+	]}
+>
+	<main>
+		<IndustryHero
+			title={copy.hero.title}
+			description={copy.hero.description}
+			image="/images/services/community-manager-hero.jpg"
+			imageAlt="Content creator filming for social"
+			imagePosition="center 30%"
+			badges={copy.hero.badges}
+			ctaLabel={copy.hero.cta}
+			ctaHref="#unete"
+			secondaryLabel={copy.hero.cta2}
+			secondaryHref="#proceso"
+		/>
+		<p class="mx-auto max-w-[var(--section-max)] px-6 pt-6 text-center text-sm text-muted">
+			{copy.hero.micro}
+		</p>
+
+		<SectionBand id="que-es" tone="canvas">
+			<SectionHeader
+				eyebrow={copy.story.eyebrow}
+				title={copy.story.title}
+				description={copy.story.description}
+				badgeVariant="cyan"
+			/>
+		</SectionBand>
+
+		<PillarGrid
+			id="para-quien"
+			locale="en"
+			eyebrow={copy.audiences.eyebrow}
+			title={copy.audiences.title}
+			description={copy.audiences.description}
+			badgeVariant="cyan"
+			tone="surface"
+			pillars={copy.audiences.cards.map((card, index) => ({
+				title: card.title,
+				description: card.description,
+				accent: (['purple', 'cyan', 'orange'] as const)[index],
+			}))}
+		/>
+
+		<SectionBand id="portafolio" tone="canvas">
+			<SectionHeader
+				eyebrow={copy.portfolio.eyebrow}
+				title={copy.portfolio.title}
+				description={copy.portfolio.description}
+				badgeVariant="lime"
+			/>
+			<p class="mt-6 max-w-2xl text-sm text-muted">{copy.portfolio.empty}</p>
+			<div class="mt-8">
+				<Button href="#unete" variant="primary">{copy.portfolio.cta}</Button>
+			</div>
+		</SectionBand>
+
+		<ProcessPhases
+			client:visible
+			phases={copy.steps.items.map((item, index) => ({
+				index: String(index + 1).padStart(2, '0'),
+				title: item.title,
+				description: item.description,
+			}))}
+			eyebrow={copy.steps.eyebrow}
+			title={copy.steps.title}
+			description=""
+			tone="surface"
+		/>
+
+		<PillarGrid
+			id="beneficios"
+			locale="en"
+			eyebrow={copy.benefits.eyebrow}
+			title={copy.benefits.title}
+			description={copy.benefits.description}
+			badgeVariant="orange"
+			tone="canvas"
+			pillars={copy.benefits.cards}
+		/>
+
+		<PillarGrid
+			id="requisitos"
+			locale="en"
+			eyebrow={copy.requirements.eyebrow}
+			title={copy.requirements.title}
+			description={copy.requirements.description}
+			badgeVariant="cyan"
+			tone="surface"
+			pillars={copy.requirements.cards}
+		/>
+
+		<NetworkApply client:load copy={copy} locale="en" />
+
+		<FaqSection
+			client:visible
+			eyebrow={copy.faq.eyebrow}
+			title={copy.faq.title}
+			items={copy.faq.items}
+			tone="canvas"
+			withSchema
+		/>
+
+		<FinalCta
+			badge={copy.close.badge}
+			title={copy.close.title}
+			description={copy.close.description}
+			primaryLabel={copy.close.cta}
+			primaryHref="#unete"
+			locale="en"
+		/>
+	</main>
+</Layout>

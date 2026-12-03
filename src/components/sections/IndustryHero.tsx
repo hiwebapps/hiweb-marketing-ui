@@ -18,6 +18,8 @@ type IndustryHeroProps = {
   badges?: IndustryHeroBadge[];
   ctaLabel?: string;
   ctaHref?: string;
+  secondaryLabel?: string;
+  secondaryHref?: string;
   headingWidth?: string;
 };
 
@@ -41,6 +43,8 @@ export function IndustryHero({
   badges = [{ label: 'Industria', variant: 'lime' }],
   ctaLabel = 'Ver casos de éxito',
   ctaHref = '#casos',
+  secondaryLabel,
+  secondaryHref,
   headingWidth,
 }: IndustryHeroProps) {
   const width = headingProps(headingWidth);
@@ -99,6 +103,11 @@ export function IndustryHero({
             <Button href={ctaHref} variant="primary" size="md" className="no-underline">
               {ctaLabel}
             </Button>
+            {secondaryLabel && secondaryHref ? (
+              <Button href={secondaryHref} variant="secondary" size="md" className="no-underline">
+                {secondaryLabel}
+              </Button>
+            ) : null}
           </div>
         </div>
       </div>

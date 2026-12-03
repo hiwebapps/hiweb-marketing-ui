@@ -65,6 +65,8 @@ export const GET: APIRoute = async ({ url, site }) => {
     '/en/calendar',
     '/portal',
     '/en/portal',
+    '/network',
+    '/en/network',
     ...listed(services).map((item) => `/servicios/${item.id}`),
     ...listed(englishServices).map((item) => `/en/services/${item.id}`),
     ...listed(industries).map((item) => `/industrias/${item.id}`),

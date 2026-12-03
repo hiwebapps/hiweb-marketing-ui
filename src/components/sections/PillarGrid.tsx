@@ -22,6 +22,7 @@ type PillarGridProps = {
   description?: string;
   pillars: Pillar[];
   tone?: 'canvas' | 'surface' | 'wash';
+  badgeVariant?: 'cyan' | 'orange' | 'purple' | 'lime';
   ctaLabel?: string;
   headingWidth?: string;
   locale?: 'es' | 'en';
@@ -60,6 +61,7 @@ export function PillarGrid({
   description = DEFAULTS[locale].description,
   pillars,
   tone = 'canvas',
+  badgeVariant = 'orange',
   ctaLabel = DEFAULTS[locale].ctaLabel,
   headingWidth,
 }: PillarGridProps) {
@@ -74,7 +76,7 @@ export function PillarGrid({
   return (
     <SectionBand id={id} tone={tone}>
       <div className="flex justify-center">
-        <Badge variant="orange">{eyebrow}</Badge>
+        <Badge variant={badgeVariant}>{eyebrow}</Badge>
       </div>
       <SectionHeader
         title={title}
