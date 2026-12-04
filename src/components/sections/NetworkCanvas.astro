@@ -1,0 +1,192 @@
+---
+import FinalCta from './FinalCtaBand.astro';
+import NetworkHero from './NetworkHero.astro';
+import { NetworkAudiences } from './NetworkAudiences';
+import { NetworkStory } from './NetworkStory';
+import { NetworkRoster } from './NetworkRoster';
+import { PillarGrid } from './PillarGrid';
+import { ProcessPhases } from './ProcessPhases';
+import { FaqSection } from './FaqSection';
+import { NetworkApply } from './NetworkApply';
+import type { NetworkCopy, NetworkLocale } from '../../data/network';
+import type { CreatorProfile } from '../../lib/content/creators';
+import type { NetworkAudiences as Audiences } from '../../lib/content/network-audiences';
+import type { NetworkViewSection } from '../../lib/content/network-page';
+
+interface Props {
+	locale: NetworkLocale;
+	copy: NetworkCopy;
+	audiences: Audiences;
+	creators: CreatorProfile[];
+	sections: NetworkViewSection[];
+}
+
+const { locale, copy, audiences, creators, sections } = Astro.props;
+
+function phases(items: { title: string; description: string }[]) {
+	return items.map((item, index) => ({
+		index: String(index + 1).padStart(2, '0'),
+		title: item.title,
+		description: item.description,
+	}));
+}
+---
+
+{
+	sections.length > 0 ? (
+		sections.map((section) => {
+			if (section._type === 'networkHero') {
+				return (
+					<NetworkHero
+						title={section.title}
+						description={section.description}
+						ctaLabel={section.ctaLabel}
+						ctaHref={section.ctaHref}
+						secondaryLabel={section.secondaryLabel}
+						secondaryHref={section.secondaryHref}
+					/>
+				);
+			}
+			if (section._type === 'networkStory') return <NetworkStory client:visible copy={section.copy} />;
+			if (section._type === 'networkAudiences') return <NetworkAudiences copy={section.copy} />;
+			if (section._type === 'networkRoster') {
+				return (
+					<NetworkRoster
+						locale={locale}
+						eyebrow={section.eyebrow}
+						title={section.title}
+						description={section.description}
+						cta={section.cta}
+						view={copy.portfolio.view}
+						photo={copy.portfolio.photo}
+						empty={copy.portfolio.empty}
+						creators={creators}
+					/>
+				);
+			}
+			if (section._type === 'networkSteps') {
+				return (
+					<ProcessPhases
+						client:visible
+						phases={phases(section.items)}
+						eyebrow={section.eyebrow}
+						title={section.title}
+						description=""
+						tone="surface"
+					/>
+				);
+			}
+			if (section._type === 'networkBenefits' || section._type === 'networkRequirements') {
+				return (
+					<PillarGrid
+						id={section._type === 'networkBenefits' ? 'beneficios' : 'requisitos'}
+						eyebrow={section.eyebrow}
+						title={section.title}
+						description={section.description}
+						badgeVariant={section._type === 'networkBenefits' ? 'orange' : 'cyan'}
+						tone={section._type === 'networkBenefits' ? 'canvas' : 'surface'}
+						pillars={section.cards}
+					/>
+				);
+			}
+			if (section._type === 'networkApply') {
+				return (
+					<NetworkApply
+						client:load
+						copy={{ ...copy, form: { ...copy.form, title: section.title, description: section.description } }}
+						locale={locale}
+					/>
+				);
+			}
+			if (section._type === 'networkFaq') {
+				return (
+					<FaqSection
+						client:visible
+						eyebrow={section.eyebrow}
+						title={section.title}
+						items={section.items}
+						tone="canvas"
+						withSchema
+					/>
+				);
+			}
+			return (
+				<FinalCta
+					badge={section.badge}
+					title={section.title}
+					description={section.description}
+					primaryLabel={section.cta}
+					primaryHref={section.href}
+					locale={locale}
+				/>
+			);
+		})
+	) : (
+		<>
+			<NetworkHero
+				title={copy.hero.title}
+				description={copy.hero.description}
+				ctaLabel={copy.hero.cta}
+				ctaHref="#unete"
+				secondaryLabel={copy.hero.cta2}
+				secondaryHref="#proceso"
+			/>
+			<NetworkStory client:visible copy={copy.story} />
+			<NetworkAudiences copy={audiences} />
+			<NetworkRoster
+				locale={locale}
+				eyebrow={copy.portfolio.eyebrow}
+				title={copy.portfolio.title}
+				description={copy.portfolio.description}
+				cta={copy.portfolio.cta}
+				view={copy.portfolio.view}
+				photo={copy.portfolio.photo}
+				empty={copy.portfolio.empty}
+				creators={creators}
+			/>
+			<ProcessPhases
+				client:visible
+				phases={phases(copy.steps.items)}
+				eyebrow={copy.steps.eyebrow}
+				title={copy.steps.title}
+				description=""
+				tone="surface"
+			/>
+			<PillarGrid
+				id="beneficios"
+				eyebrow={copy.benefits.eyebrow}
+				title={copy.benefits.title}
+				description={copy.benefits.description}
+				badgeVariant="orange"
+				tone="canvas"
+				pillars={copy.benefits.cards}
+			/>
+			<PillarGrid
+				id="requisitos"
+				eyebrow={copy.requirements.eyebrow}
+				title={copy.requirements.title}
+				description={copy.requirements.description}
+				badgeVariant="cyan"
+				tone="surface"
+				pillars={copy.requirements.cards}
+			/>
+			<NetworkApply client:load copy={copy} locale={locale} />
+			<FaqSection
+				client:visible
+				eyebrow={copy.faq.eyebrow}
+				title={copy.faq.title}
+				items={copy.faq.items}
+				tone="canvas"
+				withSchema
+			/>
+			<FinalCta
+				badge={copy.close.badge}
+				title={copy.close.title}
+				description={copy.close.description}
+				primaryLabel={copy.close.cta}
+				primaryHref="#unete"
+				locale={locale}
+			/>
+		</>
+	)
+}

@@ -29,6 +29,22 @@ export const resolve: PresentationPluginOptions['resolve'] = {
       filter: `_type == "aboutPage" && _id in ["aboutPage", "drafts.aboutPage"]`,
     },
     {
+      route: '/creadores/:slug',
+      filter: `_type == "creatorProfile" && slug.current == $slug`,
+    },
+    {
+      route: '/en/creators/:slug',
+      filter: `_type == "creatorProfile" && slug.current == $slug`,
+    },
+    {
+      route: '/network',
+      filter: `_type == "networkPage" && _id in ["networkPage", "drafts.networkPage"]`,
+    },
+    {
+      route: '/en/network',
+      filter: `_type == "networkPage" && _id in ["networkPage-en", "drafts.networkPage-en"]`,
+    },
+    {
       route: '/contacto',
       filter: `_type == "contactPage" && _id in ["contactPage", "drafts.contactPage"]`,
     },
@@ -154,6 +170,29 @@ export const resolve: PresentationPluginOptions['resolve'] = {
         return {
           locations: [
             { title: english ? 'About' : 'Nosotros', href: aboutPath(english ? 'en' : 'es', doc?.slug) },
+          ],
+        };
+      },
+    }),
+    creatorProfile: defineLocations({
+      select: { name: 'name', slug: 'slug.current' },
+      resolve: (doc) => ({
+        locations: [
+          { title: doc?.name || 'Creador', href: `/creadores/${doc?.slug || ''}` },
+          { title: doc?.name || 'Creator', href: `/en/creators/${doc?.slug || ''}` },
+        ],
+      }),
+    }),
+    networkPage: defineLocations({
+      select: { locale: 'locale', id: '_id' },
+      resolve: (doc) => {
+        const english = doc?.locale === 'en' || englishId(doc?.id);
+        return {
+          locations: [
+            {
+              title: 'Hiweb Network',
+              href: english ? '/en/network#para-quien' : '/network#para-quien',
+            },
           ],
         };
       },

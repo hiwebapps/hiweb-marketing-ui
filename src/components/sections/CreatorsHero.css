@@ -1,0 +1,33 @@
+.creators-hero.blog-hero--copy-only {
+  min-height: 0;
+}
+
+.creators-hero .blog-hero__inner {
+  justify-items: center;
+  padding-block: clamp(4.5rem, 9vw, 7rem);
+  text-align: center;
+}
+
+.creators-hero__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.creators-hero .blog-hero__title {
+  max-width: 12em;
+  margin-inline: auto;
+}
+
+.creators-hero .blog-hero__lead {
+  max-width: 38rem;
+  margin-inline: auto;
+}
+
+.creators-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}

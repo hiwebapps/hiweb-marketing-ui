@@ -8,10 +8,12 @@ interface Props {
   description?: string;
   primaryLabel?: string;
   primaryHref?: string;
+  primaryOpensInquiry?: boolean;
   secondaryLabel?: string;
   secondaryHref?: string;
   headingWidth?: string;
   locale?: 'es' | 'en';
+  anchorId?: string;
 }
 
 const images = await getCtaBackdrop();

@@ -55,6 +55,8 @@ const HIDDEN_FROM_FALLBACK = [
   'lpIndustryCards',
   'lpCaseCards',
   'contactPage',
+  'networkPage',
+  'creatorProfile',
   'calendarPage',
   'sitePage',
   'faqItem',
@@ -121,6 +123,16 @@ const HIDDEN_FROM_FALLBACK = [
   'aboutTeam',
   'aboutMap',
   'aboutCta',
+  'networkHero',
+  'networkStory',
+  'networkAudiences',
+  'networkRoster',
+  'networkSteps',
+  'networkBenefits',
+  'networkRequirements',
+  'networkApply',
+  'networkFaq',
+  'networkClose',
   'serviceFocusItem',
   'serviceWhyCard',
   'serviceIndustryItem',
@@ -710,5 +722,43 @@ export const structure: StructureResolver = (S, context) => {
         ),
       S.divider(),
       ...S.documentTypeListItems().filter((item) => !HIDDEN_FROM_FALLBACK.includes(item.getId() ?? '')),
+      S.listItem()
+        .title('Hiweb Network')
+        .id('network')
+        .icon(UsersIcon)
+        .child(
+          S.list()
+            .title('Hiweb Network')
+            .items([
+              S.listItem()
+                .title('Español')
+                .id('network-es')
+                .child(
+                  S.document()
+                    .schemaType('networkPage')
+                    .documentId('networkPage')
+                    .title('Español')
+                    .initialValueTemplate('network-es'),
+                ),
+              S.listItem()
+                .title('English')
+                .id('network-en')
+                .child(
+                  S.document()
+                    .schemaType('networkPage')
+                    .documentId('networkPage-en')
+                    .title('English')
+                    .initialValueTemplate('network-en'),
+                ),
+              S.listItem()
+                .title('Creadores')
+                .id('network-creators')
+                .child(
+                  S.documentTypeList('creatorProfile')
+                    .title('Creadores')
+                    .defaultOrdering([{ field: 'name', direction: 'asc' }]),
+                ),
+            ]),
+        ),
     ]);
 };

@@ -57,6 +57,8 @@ export function pagePath(type: string, id: string, doc: { locale?: string; slug?
   if (type === 'homePage') return english ? '/en' : '/';
   if (type === 'aboutPage') return aboutPath(english ? 'en' : 'es', slug);
   if (type === 'contactPage') return '/contacto';
+  if (type === 'networkPage') return english ? '/en/network' : '/network';
+  if (type === 'creatorProfile' && slug) return english ? `/en/creators/${slug}` : `/creadores/${slug}`;
   if (type === 'calendarPage') return english ? '/en/calendar' : '/calendario';
   if (type === 'sitePage' && slug) return `/${slug}`;
   if (type === 'service' && slug) return english ? `/en/services/${slug}` : `/servicios/${slug}`;
@@ -144,6 +146,7 @@ export function splitStudioPath(
   }
   if (type === 'homePage') return `${base}/structure/home;home-es|home-en`;
   if (type === 'aboutPage') return `${base}/structure/nosotros;nosotros-es|nosotros-en`;
+  if (type === 'networkPage') return `${base}/structure/network;network-es|network-en`;
   if (type === 'industriesIndex') return `${base}/structure/industrias;industries-index;industries-index-es|industries-index-en`;
   if (type === 'servicesIndex') return `${base}/structure/servicios;services-index;services-index-es|services-index-en`;
   if (type === 'blogIndex') return `${base}/structure/blog;blog-index;blog-index-es|blog-index-en`;

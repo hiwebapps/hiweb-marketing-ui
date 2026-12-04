@@ -12,6 +12,7 @@ const PAGE_TYPES = [
   { type: 'industriesIndex' },
   { type: 'blogIndex' },
   { type: 'casesIndex' },
+  { type: 'networkPage' },
   { type: 'service' },
   { type: 'industry' },
   { type: 'caseStudy' },

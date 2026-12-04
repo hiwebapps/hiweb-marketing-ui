@@ -4,6 +4,7 @@
  */
 import type { APIRoute } from 'astro';
 import { getAboutCopy, getCases, getIndustries, getLandings, getPosts, getServices } from '../lib/content';
+import { loadCreators } from '../lib/content/creators';
 import { aboutPath } from '../lib/page-meta';
 import { isReservedSlug } from '../sanity/reservedSlugs';
 import { shouldNoIndex } from '../lib/seo';
@@ -36,6 +37,7 @@ export const GET: APIRoute = async ({ url, site }) => {
     englishPosts,
     landings,
     englishAbout,
+    creators,
   ] = await Promise.all([
     getIndustries(),
     getIndustries('en'),
@@ -47,6 +49,7 @@ export const GET: APIRoute = async ({ url, site }) => {
     getPosts('en'),
     getLandings(),
     getAboutCopy('en'),
+    loadCreators(),
   ]);
 
   const urls = [
@@ -67,6 +70,10 @@ export const GET: APIRoute = async ({ url, site }) => {
     '/en/portal',
     '/network',
     '/en/network',
+    '/creadores',
+    '/en/creators',
+    ...creators.map((creator) => `/creadores/${creator.slug}`),
+    ...creators.map((creator) => `/en/creators/${creator.slug}`),
     ...listed(services).map((item) => `/servicios/${item.id}`),
     ...listed(englishServices).map((item) => `/en/services/${item.id}`),
     ...listed(industries).map((item) => `/industrias/${item.id}`),

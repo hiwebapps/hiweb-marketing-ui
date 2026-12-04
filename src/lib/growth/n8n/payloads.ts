@@ -76,8 +76,9 @@ export function buildContactN8nPayload(input: { leadId: string; lead: ContactLea
   const source = classifyLeadSource(lead.utm);
   const serviceLabels = lead.services.map(serviceName);
   const servicesText = serviceLabels.join(", ");
+  const network = lead.landing === "Hiweb Network";
   const slackText = [
-    "✉️ *Nuevo mensaje de contacto*",
+    network ? "✦ *Nuevo registro de Hiweb Network*" : "✉️ *Nuevo mensaje de contacto*",
     `• Origen: ${slack(source.label)}`,
     `• Nombre: ${slack(name)}`,
     `• Email: ${slack(lead.email)}`,
@@ -104,7 +105,7 @@ export function buildContactN8nPayload(input: { leadId: string; lead: ContactLea
   const properties: Record<string, string> = {
     firstname: lead.firstName,
     lastname: lead.lastName ?? "",
-    lead_source: "Formulario de contacto",
+    lead_source: lead.landing?.startsWith("Hiweb Network") ? lead.landing : "Formulario de contacto",
   };
   if (lead.phone) properties.phone = lead.phone;
   if (lead.website) properties.website = lead.website;
@@ -156,6 +157,7 @@ export function buildContactN8nPayload(input: { leadId: string; lead: ContactLea
       note,
     },
     submittedAt: new Date().toISOString(),
+    ...(lead.creator ? { creator: lead.creator } : {}),
   };
 }
 

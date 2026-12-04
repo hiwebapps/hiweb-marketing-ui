@@ -17,6 +17,7 @@ import { SiteNavigator } from './src/sanity/presentation/SiteNavigator';
 import { landingTemplateSections, type LandingTemplateKind } from './src/sanity/landingTemplate';
 import { lpTemplateSections, type LpTemplateKind } from './src/sanity/lpTemplate';
 import { schemaTypes } from './src/sanity/schemas';
+import { networkPageValue } from './src/sanity/schemas/networkSections';
 import { industryStarter, serviceStarter } from './src/sanity/starters';
 import { structure } from './src/sanity/structure';
 import { blogsTool } from './src/sanity/tools/blogsTool';
@@ -202,6 +203,18 @@ export default defineConfig({
         title: 'Artículo en inglés',
         schemaType: 'post',
         value: { locale: 'en' },
+      },
+      {
+        id: 'network-es',
+        title: 'Hiweb Network en español',
+        schemaType: 'networkPage',
+        value: networkPageValue('es'),
+      },
+      {
+        id: 'network-en',
+        title: 'Hiweb Network en inglés',
+        schemaType: 'networkPage',
+        value: networkPageValue('en'),
       },
       ...(['general', 'servicios', 'industrias'] as const).map((kind: LpTemplateKind) => ({
         id: `lp-${kind}`,

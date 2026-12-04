@@ -249,6 +249,26 @@ export function NetworkApply({ copy, locale }: NetworkApplyProps) {
           city: draft.city.trim(),
           landing: 'Hiweb Network',
           utm: readAttribution(),
+          creator: draft.portafolio
+            ? {
+                publish: true,
+                name: draft.artistic.trim(),
+                categories: draft.categories,
+                segments: draft.segments,
+                city: draft.city.trim(),
+                country: draft.country,
+                languages: draft.languages,
+                bio: draft.about.trim(),
+                audience: draft.audience.trim(),
+                links: draft.links
+                  .split('\n')
+                  .map((line) => line.trim())
+                  .filter((line) => /^https?:\/\//i.test(line)),
+                site: draft.site.trim() || undefined,
+                handle: draft.handle.trim() || undefined,
+                modelTypes: draft.modelTypes,
+              }
+            : undefined,
         }),
       });
       if (!response.ok) throw new Error('send');

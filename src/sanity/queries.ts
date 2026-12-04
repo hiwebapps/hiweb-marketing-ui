@@ -1273,6 +1273,71 @@ export const sitePageQuery = defineQuery(`*[_id == $id && _type == "sitePage"][0
   metaDescription
 }`);
 
+export const creatorProfilesQuery = defineQuery(`*[_type == "creatorProfile" && defined(slug.current) && !(_id in path("drafts.**"))]{
+  "slug": slug.current,
+  name,
+  categories,
+  segments,
+  city,
+  country,
+  languages,
+  featured,
+  bio,
+  audience,
+  site,
+  modelTypes,
+  socials[]{ network, url },
+  samples[]{ title, url },
+  photo ${imageProjection}
+} | order(featured desc, name asc)`);
+
+export const networkPageQuery = defineQuery(`*[_type == "networkPage" && _id == $id][0]{
+  ${seoProjection},
+  audiencesEyebrow,
+  audiencesTitle,
+  audiencesDescription,
+  projectsLabel,
+  photoPlaceholder,
+  cards[]{
+    _key,
+    title,
+    description,
+    projects,
+    image ${imageProjection}
+  },
+  sections[]{
+    _type,
+    _key,
+    hidden,
+    eyebrow,
+    title,
+    description,
+    badge,
+    ctaLabel,
+    ctaHref,
+    secondaryLabel,
+    secondaryHref,
+    projectsLabel,
+    photoPlaceholder,
+    brand,
+    offer,
+    pay,
+    accept,
+    accepted,
+    creators,
+    brands,
+    beats[]{ _key, kicker, title, text },
+    items[]{ _key, title, description, question, answer },
+    cards[]{
+      _key,
+      title,
+      description,
+      projects,
+      image ${imageProjection}
+    }
+  }
+}`);
+
 export const contactPageQuery = defineQuery(`*[_type == "contactPage" && _id == $id][0]{
   title,
   bannerTitle,

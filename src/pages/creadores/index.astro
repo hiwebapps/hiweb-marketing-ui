@@ -1,0 +1,74 @@
+---
+export const prerender = true;
+
+import Layout from '../../layouts/Layout.astro';
+import FinalCta from '../../components/sections/FinalCtaBand.astro';
+import { CreatorDirectory } from '../../components/sections/CreatorDirectory';
+import { CreatorsHero } from '../../components/sections/CreatorsHero';
+import { ProcessPhases } from '../../components/sections/ProcessPhases';
+import { SectionBand } from '../../components/sections/primitives/SectionBand';
+import { getCreatorsCopy } from '../../data/creators';
+import { getNetworkCopy } from '../../data/network';
+import { loadCreators } from '../../lib/content/creators';
+import { breadcrumbSchema } from '../../lib/schema';
+
+const copy = getCreatorsCopy('es');
+const close = getNetworkCopy('es').close;
+const creators = await loadCreators();
+---
+
+<Layout
+	title={copy.metaTitle}
+	description={copy.metaDescription}
+	canonical="/creadores"
+	alternates={{ es: '/creadores', en: '/en/creators' }}
+	jsonLd={[
+		breadcrumbSchema([
+			{ name: 'Inicio', href: '/' },
+			{ name: 'Creadores', href: '/creadores' },
+		]),
+		{
+			'@type': 'CollectionPage',
+			name: copy.metaTitle,
+			description: copy.metaDescription,
+			inLanguage: 'es-MX',
+		},
+	]}
+>
+	<main>
+		<CreatorsHero
+			eyebrow={copy.eyebrow}
+			title={copy.title}
+			description={copy.description}
+			cta={copy.cta}
+			ctaHref="/contacto"
+			join={copy.join}
+			joinHref="/network#unete"
+		/>
+
+		<SectionBand tone="canvas" className="!pt-0">
+			<CreatorDirectory client:load locale="es" creators={creators} />
+		</SectionBand>
+
+		<ProcessPhases
+			client:visible
+			eyebrow={copy.howEyebrow}
+			title={copy.howTitle}
+			description=""
+			tone="surface"
+			phases={copy.steps.map((item, index) => ({
+				index: String(index + 1).padStart(2, '0'),
+				title: item.title,
+				description: item.description,
+			}))}
+		/>
+
+		<FinalCta
+			badge={close.badge}
+			title={close.title}
+			description={close.description}
+			primaryLabel={close.cta}
+			primaryHref="/network#unete"
+		/>
+	</main>
+</Layout>

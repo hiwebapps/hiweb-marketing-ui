@@ -10,6 +10,19 @@ import './SiteNav.css';
 
 gsap.registerPlugin(useGSAP);
 
+function withNetworkLink(model: SiteNavContent, locale: Locale): SiteNavContent {
+  const href = localePath('/network', locale);
+  const cases = localePath('/portafolio', locale);
+  if (model.bar.some((item) => item.kind === 'link' && item.href.replace(/\/$/, '') === href)) return model;
+  const link = { label: 'Hiweb Network', kind: 'link' as const, href };
+  const index = model.bar.findIndex((item) => item.kind === 'link' && item.href.replace(/\/$/, '') === cases);
+  const bar =
+    index === -1
+      ? [...model.bar, link]
+      : [...model.bar.slice(0, index + 1), link, ...model.bar.slice(index + 1)];
+  return { ...model, bar };
+}
+
 /**
  * Nav global — pastilla glass oscura flotante, mega-menú de Servicios e Industrias.
  */
@@ -20,7 +33,7 @@ export function SiteNav({
   locale?: Locale;
   nav?: SiteNavContent | null;
 }) {
-  const model = nav ?? fallbackNav(locale);
+  const model = withNetworkLink(nav ?? fallbackNav(locale), locale);
   const [open, setOpen] = useState<number | null>(null);
   const [langOpen, setLangOpen] = useState(false);
   const [sheetLangOpen, setSheetLangOpen] = useState(false);

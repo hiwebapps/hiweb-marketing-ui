@@ -38,6 +38,8 @@ const SINGLETON_LABELS: Record<string, string> = {
   homePage: 'Home',
   aboutPage: 'Nosotros',
   contactPage: 'Contacto',
+  networkPage: 'Hiweb Network',
+  creatorProfile: 'Creador',
   calendarPage: 'Calendario',
   portalPage: 'Portal de clientes',
   'legal-terms': 'Términos y condiciones',

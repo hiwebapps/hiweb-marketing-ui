@@ -9,16 +9,39 @@ export type NetworkCopy = {
     description: string;
     cta: string;
     cta2: string;
-    micro: string;
   };
-  story: { eyebrow: string; title: string; description: string };
+  story: {
+    eyebrow: string;
+    title: string;
+    description: string;
+    beats: { kicker: string; title: string; text: string }[];
+    stage: {
+      creators: string[];
+      brands: string[];
+      brand: string;
+      offer: string;
+      pay: string;
+      accept: string;
+      accepted: string;
+    };
+  };
   audiences: {
     eyebrow: string;
     title: string;
     description: string;
-    cards: { title: string; description: string }[];
+    projectsLabel: string;
+    photoPlaceholder: string;
+    cards: { title: string; description: string; projects: string }[];
   };
-  portfolio: { eyebrow: string; title: string; description: string; cta: string; empty: string };
+  portfolio: {
+    eyebrow: string;
+    title: string;
+    description: string;
+    cta: string;
+    empty: string;
+    view: string;
+    photo: string;
+  };
   steps: { eyebrow: string; title: string; items: { title: string; description: string }[] };
   benefits: {
     eyebrow: string;
@@ -125,43 +148,60 @@ const es: NetworkCopy = {
       'Hiweb Network es la red de creadores de contenido UGC, bloggers y modelos que conectamos con las marcas que trabajan con Hiweb en México y EE. UU. Unirte es gratis, no cobramos comisión y siempre sabes cuánto te pagamos antes de decir que sí.',
     cta: 'Quiero unirme',
     cta2: 'Ver cómo funciona',
-    micro: 'Gratis · Sin comisión · Tú decides qué proyectos tomas',
   },
   story: {
     eyebrow: 'Hiweb Network',
     title: 'Conseguir marcas también es trabajo. Nosotros nos encargamos.',
     description:
       'Buscar marcas, presentar tu perfil y negociar toma tiempo. En Hiweb Network ese trabajo lo hacemos nosotros. Cuando una marca que trabaja con Hiweb necesita contenido, fotografía o artículos, buscamos en la red el perfil adecuado y te enviamos una propuesta con el pago definido.',
+    beats: [
+      { kicker: 'Creador', title: 'Te registras', text: 'Tu perfil entra a la red. Sin tarifas ni datos bancarios.' },
+      { kicker: 'Hiweb', title: 'Buscamos la marca', text: 'Cuando una marca necesita contenido, elegimos el perfil que encaja.' },
+      { kicker: 'Propuesta', title: 'Tú decides', text: 'Te enviamos el proyecto y el pago. Aceptas solo si te conviene.' },
+    ],
+    stage: {
+      creators: ['Creador UGC', 'Blogger', 'Modelo'],
+      brands: ['Consumo', 'Turismo', 'Tecnología'],
+      brand: 'Marca',
+      offer: 'Propuesta',
+      pay: 'Pago definido',
+      accept: 'Aceptar',
+      accepted: 'Aceptada',
+    },
   },
   audiences: {
     eyebrow: 'Para quién es',
     title: 'Tres formas de entrar a la red',
     description: 'Puedes registrarte en más de una categoría.',
+    projectsLabel: 'Proyectos posibles',
+    photoPlaceholder: 'Foto por confirmar',
     cards: [
       {
         title: 'Influencers y creadores UGC',
         description:
-          'Creas contenido auténtico para redes: grabas, editas y sabes qué funciona en cada plataforma. Proyectos posibles: videos UGC para anuncios, reels, reseñas y publicaciones en tu perfil.',
+          'Creas contenido auténtico para redes: grabas, editas y sabes qué funciona en cada plataforma.',
+        projects: 'videos UGC para anuncios, reels y TikToks, reseñas, unboxings y publicaciones en tu perfil.',
       },
       {
         title: 'Bloggers y redactores',
-        description:
-          'Tienes un sitio o blog con audiencia real, o redactas contenido para otros sitios. Proyectos posibles: artículos patrocinados, reseñas y colaboraciones con marcas de tu temática.',
+        description: 'Tienes un sitio o blog con audiencia real, o redactas contenido para otros sitios.',
+        projects: 'artículos patrocinados, reseñas y colaboraciones de contenido con marcas de tu temática.',
       },
       {
         title: 'Modelos',
-        description:
-          'Tienes experiencia frente a la cámara, en foto o en video. Proyectos posibles: fotografía comercial, de producto, moda, lifestyle, eventos y video para spots.',
+        description: 'Tienes experiencia frente a la cámara, en foto o en video.',
+        projects: 'fotografía comercial, de producto, moda, lifestyle, eventos y video para spots.',
       },
     ],
   },
   portfolio: {
     eyebrow: 'Portafolio',
     title: '¿Quieres conocer a quienes ya están en nuestra red?',
-    description:
-      'Cuando aprobamos un perfil, lo publicamos aquí con nombre artístico, foto y ejemplos de trabajo. Hoy el portafolio público se arma con las solicitudes que aceptamos.',
-    cta: 'Postular mi perfil',
-    empty: 'Los perfiles aprobados aparecen en esta página. Si el tuyo encaja, te contactamos para publicarlo contigo.',
+    description: 'Explora los perfiles de creadores, bloggers y modelos que ya forman parte de Hiweb Network.',
+    cta: 'Ver portafolio',
+    view: 'Ver perfil',
+    photo: 'Foto por confirmar',
+    empty: 'Los perfiles aprobados aparecen aquí. Si el tuyo encaja, lo publicamos contigo después de revisarlo.',
   },
   steps: {
     eyebrow: 'Cómo funciona',
@@ -350,43 +390,59 @@ const en: NetworkCopy = {
       "Hiweb Network connects UGC creators, bloggers and models with the brands Hiweb works with across Mexico and the U.S. It's free to join, we don't take a cut, and you always know what you'll get paid before you say yes.",
     cta: 'Apply to join',
     cta2: 'See how it works',
-    micro: 'Free · No commission · You pick your projects',
   },
   story: {
     eyebrow: 'Hiweb Network',
     title: 'Finding brands is work too. We handle it.',
     description:
       'Finding brands, pitching your profile and negotiating take time. At Hiweb Network, we take care of that. When a brand working with Hiweb needs content, photography or articles, we find the right creator and send you an offer with the pay already defined.',
+    beats: [
+      { kicker: 'Creator', title: 'You join', text: 'Your profile enters the network. No rates and no bank details.' },
+      { kicker: 'Hiweb', title: 'We find the brand', text: 'When a brand needs content, we pick the profile that fits.' },
+      { kicker: 'Offer', title: 'You decide', text: 'We send the project and the pay. You accept only if it works for you.' },
+    ],
+    stage: {
+      creators: ['UGC creator', 'Blogger', 'Model'],
+      brands: ['Consumer', 'Travel', 'Tech'],
+      brand: 'Brand',
+      offer: 'Offer',
+      pay: 'Pay defined',
+      accept: 'Accept',
+      accepted: 'Accepted',
+    },
   },
   audiences: {
     eyebrow: "Who it's for",
     title: 'Three ways in',
     description: 'You can apply in more than one category.',
+    projectsLabel: 'Possible projects',
+    photoPlaceholder: 'Photo to confirm',
     cards: [
       {
         title: 'Influencers and UGC creators',
-        description:
-          'You create authentic social content. Possible projects: UGC videos for ads, Reels, reviews and posts on your own profile.',
+        description: 'You create authentic social content: you film, edit, and know what works on each platform.',
+        projects: 'UGC videos for ads, Reels and TikToks, reviews, unboxings, and posts on your profile.',
       },
       {
         title: 'Bloggers and writers',
-        description:
-          'You run a site or blog, or you write for other sites. Possible projects: sponsored articles, reviews and content partnerships.',
+        description: 'You have a site or blog with a real audience, or you write for other sites.',
+        projects: 'sponsored articles, reviews, and content collaborations with brands in your niche.',
       },
       {
         title: 'Models',
-        description:
-          'You have experience in front of the camera. Possible projects: commercial, product, fashion, lifestyle and video spots.',
+        description: 'You have experience in front of the camera, in photo or video.',
+        projects: 'commercial, product, fashion, lifestyle, and event photography, plus video for spots.',
       },
     ],
   },
   portfolio: {
     eyebrow: 'Portfolio',
     title: 'Want to meet the creators already in our network?',
-    description:
-      'When we approve a profile, we publish it here with a creator name, photo and work samples. The public portfolio is built from accepted applications.',
-    cta: 'Apply my profile',
-    empty: 'Approved profiles show up on this page. If yours is a fit, we contact you before anything goes live.',
+    description: 'Explore the creators, bloggers and models already in Hiweb Network.',
+    cta: 'View portfolio',
+    view: 'View profile',
+    photo: 'Photo to confirm',
+    empty: 'Approved profiles show up here. If yours is a fit, we publish it with you after review.',
   },
   steps: {
     eyebrow: 'How it works',

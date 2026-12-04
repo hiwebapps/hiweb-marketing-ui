@@ -1,0 +1,244 @@
+.creator-profile__back {
+  margin: 0 0 1.5rem;
+}
+
+.creator-profile__back a {
+  color: #111;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.creator-profile__grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 900px) {
+  .creator-profile__grid {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    align-items: stretch;
+  }
+}
+
+.creator-profile__media {
+  display: grid;
+  aspect-ratio: 3 / 4;
+  place-items: center;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  background-color: #f3f3f3;
+  background-image: repeating-linear-gradient(
+    -32deg,
+    transparent,
+    transparent 11px,
+    rgba(17, 17, 17, 0.06) 11px,
+    rgba(17, 17, 17, 0.06) 12px
+  );
+  color: rgba(17, 17, 17, 0.42);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.creator-profile__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (min-width: 900px) {
+  .creator-profile__media {
+    aspect-ratio: auto;
+    width: 100%;
+    height: auto;
+    align-self: stretch;
+  }
+}
+
+.creator-profile__category {
+  margin: 0 0 0.6rem;
+  color: rgba(17, 17, 17, 0.5);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.creator-profile__place {
+  margin: 0.6rem 0 0;
+  color: rgba(17, 17, 17, 0.62);
+}
+
+.creator-profile__facts {
+  display: grid;
+  margin: 1.25rem 0 0;
+  border-top: 1px solid rgba(17, 17, 17, 0.12);
+}
+
+.creator-profile__facts > div {
+  display: grid;
+  gap: 0.35rem;
+  align-items: center;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid rgba(17, 17, 17, 0.12);
+}
+
+@media (min-width: 640px) {
+  .creator-profile__facts > div {
+    grid-template-columns: 9.5rem minmax(0, 1fr);
+    gap: 1rem;
+  }
+}
+
+.creator-profile__facts dt {
+  margin: 0;
+  color: rgba(17, 17, 17, 0.5);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.creator-profile__facts dd,
+.creator-profile section p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.creator-profile__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.creator-profile__pills li {
+  border-radius: 999px;
+  background: #f2f2f2;
+  color: #3a3a3a;
+  padding: 0.28rem 0.7rem;
+  font-size: 0.85rem;
+  line-height: 1.3;
+}
+
+.creator-profile section .creator-profile__pills li {
+  padding: 0;
+  background: transparent;
+}
+
+.creator-profile__pills a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  border: 1px solid rgba(17, 17, 17, 0.16);
+  border-radius: 999px;
+  padding: 0.4rem 0.8rem;
+  color: #111;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.creator-profile__pills a:hover {
+  border-color: #111;
+}
+
+.creator-profile section {
+  margin-top: 1.35rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid rgba(17, 17, 17, 0.12);
+}
+
+.creator-profile__facts + section {
+  margin-top: 1.35rem;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.creator-profile section h2 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.creator-profile section p {
+  margin-top: 0.45rem;
+}
+
+.creator-profile section .creator-profile__pills {
+  margin-top: 0.75rem;
+}
+
+.creator-profile__cta {
+  margin-top: 1.5rem;
+}
+
+.creator-profile__samples {
+  margin-top: 4rem;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.creator-profile .creator-profile__samples h2 {
+  max-width: 16ch;
+  margin: 0;
+  font-size: clamp(2.15rem, 4.2vw, 3rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+
+.creator-profile__samples > p {
+  margin-top: 0.65rem;
+  color: rgba(17, 17, 17, 0.62);
+}
+
+.creator-profile__samples ul {
+  display: grid;
+  gap: 1.25rem;
+  margin: 1.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.creator-profile__samples a {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.creator-profile__sample-media {
+  display: grid;
+  aspect-ratio: 16 / 10;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 1.15rem;
+  background-color: #f3f3f3;
+  background-image: repeating-linear-gradient(
+    -32deg,
+    transparent,
+    transparent 11px,
+    rgba(17, 17, 17, 0.06) 11px,
+    rgba(17, 17, 17, 0.06) 12px
+  );
+  color: rgba(17, 17, 17, 0.42);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.creator-profile__sample-title {
+  margin: 0.8rem 0 0;
+  color: #111;
+  font-weight: 650;
+}
+
+@media (min-width: 800px) {
+  .creator-profile__samples ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

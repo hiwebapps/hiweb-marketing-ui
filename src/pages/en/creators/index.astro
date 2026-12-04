@@ -1,0 +1,76 @@
+---
+export const prerender = true;
+
+import Layout from '../../../layouts/Layout.astro';
+import FinalCta from '../../../components/sections/FinalCtaBand.astro';
+import { CreatorDirectory } from '../../../components/sections/CreatorDirectory';
+import { CreatorsHero } from '../../../components/sections/CreatorsHero';
+import { ProcessPhases } from '../../../components/sections/ProcessPhases';
+import { SectionBand } from '../../../components/sections/primitives/SectionBand';
+import { getCreatorsCopy } from '../../../data/creators';
+import { getNetworkCopy } from '../../../data/network';
+import { loadCreators } from '../../../lib/content/creators';
+import { breadcrumbSchema } from '../../../lib/schema';
+
+const copy = getCreatorsCopy('en');
+const close = getNetworkCopy('en').close;
+const creators = await loadCreators();
+---
+
+<Layout
+	title={copy.metaTitle}
+	description={copy.metaDescription}
+	canonical="/en/creators"
+	lang="en"
+	alternates={{ es: '/creadores', en: '/en/creators' }}
+	jsonLd={[
+		breadcrumbSchema([
+			{ name: 'Home', href: '/en' },
+			{ name: 'Creators', href: '/en/creators' },
+		]),
+		{
+			'@type': 'CollectionPage',
+			name: copy.metaTitle,
+			description: copy.metaDescription,
+			inLanguage: 'en-US',
+		},
+	]}
+>
+	<main>
+		<CreatorsHero
+			eyebrow={copy.eyebrow}
+			title={copy.title}
+			description={copy.description}
+			cta={copy.cta}
+			ctaHref="/en/contact"
+			join={copy.join}
+			joinHref="/en/network#unete"
+		/>
+
+		<SectionBand tone="canvas" className="!pt-0">
+			<CreatorDirectory client:load locale="en" creators={creators} />
+		</SectionBand>
+
+		<ProcessPhases
+			client:visible
+			eyebrow={copy.howEyebrow}
+			title={copy.howTitle}
+			description=""
+			tone="surface"
+			phases={copy.steps.map((item, index) => ({
+				index: String(index + 1).padStart(2, '0'),
+				title: item.title,
+				description: item.description,
+			}))}
+		/>
+
+		<FinalCta
+			locale="en"
+			badge={close.badge}
+			title={close.title}
+			description={close.description}
+			primaryLabel={close.cta}
+			primaryHref="/en/network#unete"
+		/>
+	</main>
+</Layout>

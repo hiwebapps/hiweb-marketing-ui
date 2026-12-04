@@ -41,6 +41,9 @@ import { navBarItem, navGroup, navLink, navigation } from './navigation';
 import { redirect } from './redirect';
 import { blogIndex, casesIndex, servicesIndex } from './catalogIndex';
 import { legalObjectTypes, legalPage } from './legalPage';
+import { creatorProfile } from './creatorProfile';
+import { networkPage } from './networkPage';
+import { networkSectionTypes } from './networkSections';
 import { siteSettings } from './siteSettings';
 import { portalPage, portalSectionTypes } from './portalPage';
 import { sitePage } from './sitePage';
@@ -71,6 +74,7 @@ export const schemaTypes = [
   industryPillar,
   ...industrySectionTypes,
   ...aboutSectionTypes,
+  ...networkSectionTypes,
   navLink,
   navGroup,
   navBarItem,
@@ -89,6 +93,8 @@ export const schemaTypes = [
   aboutPage,
   contactPage,
   calendarPage,
+  networkPage,
+  creatorProfile,
   portalPage,
   sitePage,
   industry,

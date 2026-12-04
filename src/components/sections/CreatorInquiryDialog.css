@@ -1,0 +1,108 @@
+.creator-inquiry {
+  width: min(100% - 1.5rem, 40rem);
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 1.35rem 1.35rem 1.5rem;
+  overflow: auto;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 1.25rem;
+  background: #141414;
+  color: #f5f5f5;
+}
+
+.creator-inquiry::backdrop {
+  background: rgba(10, 10, 12, 0.62);
+}
+
+.creator-inquiry__form {
+  display: grid;
+  gap: 1rem;
+}
+
+.creator-inquiry__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.creator-inquiry .hw-section-title,
+.creator-inquiry label > span {
+  color: #f5f5f5;
+}
+
+.creator-inquiry .hw-section-title {
+  margin: 0;
+  font-size: clamp(1.55rem, 3vw, 2rem);
+  line-height: 1.15;
+}
+
+.creator-inquiry__close {
+  display: grid;
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  background: transparent;
+  color: #f5f5f5;
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.creator-inquiry__lead,
+.creator-inquiry .text-muted {
+  color: rgba(245, 245, 245, 0.68);
+}
+
+.creator-inquiry input,
+.creator-inquiry textarea {
+  background: #1c1c1c;
+  color: #f5f5f5;
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.creator-inquiry a {
+  color: #f5f5f5;
+}
+
+.creator-inquiry__needs {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.creator-inquiry__needs legend {
+  margin-bottom: 0.65rem;
+  font-weight: 650;
+}
+
+.creator-inquiry__needs legend span {
+  color: rgba(245, 245, 245, 0.55);
+  font-weight: 500;
+}
+
+.creator-inquiry__needs div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.creator-inquiry__needs button {
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  background: transparent;
+  color: #f5f5f5;
+  padding: 0.45rem 0.85rem;
+  font: inherit;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+
+.creator-inquiry__needs button.is-on {
+  border-color: #f5f5f5;
+  background: #f5f5f5;
+  color: #111;
+}

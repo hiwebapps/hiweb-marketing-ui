@@ -3,6 +3,24 @@ import { attributionFields, type LeadAttribution } from '../shared/lead-source';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+const CREATOR_CATEGORIES = new Set(['influencer', 'blogger', 'modelo']);
+
+export type PublicCreator = {
+  publish: true;
+  name: string;
+  categories: string[];
+  segments: string[];
+  city: string;
+  country: string;
+  languages: string[];
+  bio: string;
+  audience: string;
+  links: string[];
+  site?: string;
+  handle?: string;
+  modelTypes: string[];
+};
+
 export type ContactLeadInput = {
   locale?: string;
   firstName?: string;
@@ -20,6 +38,7 @@ export type ContactLeadInput = {
   companySize?: string;
   landing?: string;
   utm?: unknown;
+  creator?: unknown;
 };
 
 export type ContactLead = {
@@ -39,6 +58,7 @@ export type ContactLead = {
   companySize?: string;
   landing?: string;
   utm?: LeadAttribution;
+  creator?: PublicCreator;
 };
 
 function text(value: unknown, max: number): string | undefined {
@@ -67,6 +87,39 @@ export function normalizeInstagramHandle(value: unknown): string | undefined {
 
   raw = raw.replace(/^@+/, '').replace(/\/+$/, '');
   return INSTAGRAM_HANDLE.test(raw) ? raw : undefined;
+}
+
+function list(value: unknown, max: number, itemMax: number) {
+  if (!Array.isArray(value)) return [];
+  return value
+    .map((item) => text(item, itemMax))
+    .filter((item): item is string => Boolean(item))
+    .slice(0, max);
+}
+
+/** Public portfolio fields only. Email, phone and legal name are ignored on purpose. */
+export function parsePublicCreator(value: unknown): PublicCreator | undefined {
+  if (!value || typeof value !== 'object') return undefined;
+  const row = value as Record<string, unknown>;
+  if (row.publish !== true) return undefined;
+  const name = text(row.name, 120);
+  const categories = list(row.categories, 3, 20).filter((item) => CREATOR_CATEGORIES.has(item));
+  if (!name || categories.length === 0) return undefined;
+  return {
+    publish: true,
+    name,
+    categories,
+    segments: list(row.segments, 3, 40),
+    city: text(row.city, 80) ?? '',
+    country: text(row.country, 80) ?? '',
+    languages: list(row.languages, 6, 40),
+    bio: text(row.bio, 800) ?? '',
+    audience: text(row.audience, 500) ?? '',
+    links: list(row.links, 5, 300).filter((item) => /^https?:\/\//i.test(item)),
+    site: text(row.site, 300),
+    handle: text(row.handle, 200),
+    modelTypes: list(row.modelTypes, 8, 40),
+  };
 }
 
 export function validateContactLead(input: ContactLeadInput): ContactLead {
@@ -116,5 +169,6 @@ export function validateContactLead(input: ContactLeadInput): ContactLead {
     companySize: text(input.companySize, 80),
     landing: text(input.landing, 120),
     utm: attributionFields(input.utm),
+    creator: parsePublicCreator(input.creator),
   };
 }

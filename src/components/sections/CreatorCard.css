@@ -1,0 +1,123 @@
+.creator-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid rgba(17, 17, 17, 0.1);
+  border-radius: 1.25rem;
+  background: #fff;
+  color: inherit;
+  text-decoration: none;
+}
+
+.creator-card:hover {
+  border-color: rgba(17, 17, 17, 0.28);
+}
+
+.creator-card__media {
+  position: relative;
+  display: grid;
+  aspect-ratio: 3 / 4;
+  place-items: center;
+  background-color: #f3f3f3;
+  background-image: repeating-linear-gradient(
+    -32deg,
+    transparent,
+    transparent 11px,
+    rgba(17, 17, 17, 0.06) 11px,
+    rgba(17, 17, 17, 0.06) 12px
+  );
+}
+
+.creator-card__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.creator-card__placeholder {
+  color: rgba(17, 17, 17, 0.42);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.creator-card__featured {
+  position: absolute;
+  top: 0.8rem;
+  left: 0.8rem;
+  border-radius: 999px;
+  background: var(--color-accent-lime, #d6ff4a);
+  color: #111;
+  padding: 0.28rem 0.6rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.creator-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1.1rem 1.15rem 1.2rem;
+}
+
+.creator-card__category {
+  margin: 0;
+  color: rgba(17, 17, 17, 0.5);
+  font-size: 0.68rem;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+
+.creator-card__body h3 {
+  margin: 0.45rem 0 0;
+  color: #111;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.creator-card__place {
+  margin: 0.35rem 0 0;
+  color: rgba(17, 17, 17, 0.62);
+  font-size: 0.92rem;
+}
+
+.creator-card__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.creator-card__pills li {
+  border-radius: 999px;
+  background: #f2f2f2;
+  color: #3a3a3a;
+  padding: 0.22rem 0.55rem;
+  font-size: 0.75rem;
+  line-height: 1.3;
+}
+
+.creator-card__pills--social {
+  margin-top: 0.4rem;
+}
+
+.creator-card__view {
+  display: inline-flex;
+  gap: 0.35rem;
+  margin-top: auto;
+  padding-top: 1rem;
+  color: #111;
+  font-size: 0.92rem;
+  font-weight: 700;
+}

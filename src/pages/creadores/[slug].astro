@@ -1,0 +1,81 @@
+---
+export const prerender = true;
+
+import Layout from '../../layouts/Layout.astro';
+import { CreatorInquiryDialog } from '../../components/sections/CreatorInquiryDialog';
+import FinalCta from '../../components/sections/FinalCtaBand.astro';
+import { CreatorProfileView } from '../../components/sections/CreatorProfileView';
+import { SectionBand } from '../../components/sections/primitives/SectionBand';
+import { countryLabel, creatorLabel, getCreatorsCopy } from '../../data/creators';
+import { loadCreators, type CreatorProfile } from '../../lib/content/creators';
+import { notFound, resolveEntry } from '../../lib/content/resolve-entry';
+import { breadcrumbSchema } from '../../lib/schema';
+
+export async function getStaticPaths() {
+	const creators = await loadCreators();
+	return creators.map((creator) => ({ params: { slug: creator.slug }, props: { creator } }));
+}
+
+interface Props {
+	creator: CreatorProfile;
+}
+
+const creator = await resolveEntry<CreatorProfile>(
+	Astro.props.creator,
+	Astro.params.slug,
+	async () => {
+		const creators = await loadCreators();
+		return creators.map((item) => ({ params: { slug: item.slug }, props: { entry: item } }));
+	},
+);
+if (!creator) return notFound();
+
+const copy = getCreatorsCopy('es');
+const categories = creator.categories.map((item) => creatorLabel('es', 'categories', item)).join(', ');
+const place = [creator.city, countryLabel('es', creator.country)].filter(Boolean).join(', ');
+const title = `${creator.name} · ${categories}${place ? ` en ${place}` : ''} | Hiweb Network`;
+const description = `${creator.name}${categories ? `, ${categories}` : ''}${place ? ` en ${place}` : ''}. Trabaja con este perfil a través de Hiweb Network.`;
+---
+
+<Layout
+	title={title}
+	description={description}
+	canonical={`/creadores/${creator.slug}`}
+	alternates={{ es: `/creadores/${creator.slug}`, en: `/en/creators/${creator.slug}` }}
+	jsonLd={[
+		breadcrumbSchema([
+			{ name: 'Inicio', href: '/' },
+			{ name: 'Creadores', href: '/creadores' },
+			{ name: creator.name, href: `/creadores/${creator.slug}` },
+		]),
+		{
+			'@type': 'ProfilePage',
+			inLanguage: 'es-MX',
+			mainEntity: {
+				'@type': 'Person',
+				name: creator.name,
+				description: creator.bio,
+				address: {
+					'@type': 'PostalAddress',
+					addressLocality: creator.city,
+					addressCountry: creator.country,
+				},
+			},
+		},
+	]}
+>
+	<main>
+		<SectionBand tone="canvas">
+			<CreatorProfileView locale="es" creator={creator} />
+		</SectionBand>
+		<FinalCta
+			badge=""
+			anchorId="interes"
+			title={copy.interestTitle}
+			description={copy.interestText}
+			primaryLabel={copy.interestCta}
+			primaryOpensInquiry
+		/>
+		<CreatorInquiryDialog client:load locale="es" creatorName={creator.name} />
+	</main>
+</Layout>

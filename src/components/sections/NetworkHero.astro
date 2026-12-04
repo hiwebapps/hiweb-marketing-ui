@@ -1,0 +1,47 @@
+---
+import { Button } from '../ui';
+import { HeadingText } from './primitives/heading';
+import { NetworkGlobe } from './NetworkGlobe';
+import { headingPlain } from '../../lib/heading';
+import './IndustryHero.css';
+import './NetworkHero.css';
+
+interface Props {
+	title: string;
+	description: string;
+	ctaLabel: string;
+	ctaHref: string;
+	secondaryLabel?: string;
+	secondaryHref?: string;
+}
+
+const { title, description, ctaLabel, ctaHref, secondaryLabel, secondaryHref } = Astro.props;
+---
+
+<section id="inicio" data-scroll-section="inicio" class="industry-hero network-hero" aria-label={headingPlain(title)}>
+	<div class="network-hero__glow" aria-hidden="true"></div>
+	<div class="network-hero__globe">
+		<NetworkGlobe client:idle />
+	</div>
+	<div class="industry-hero__wash" aria-hidden="true">
+		<span class="industry-hero__blob industry-hero__blob--tl"></span>
+		<span class="industry-hero__blob industry-hero__blob--tr"></span>
+		<span class="industry-hero__blob industry-hero__blob--bl"></span>
+		<span class="industry-hero__blob industry-hero__blob--br"></span>
+	</div>
+
+	<div class="industry-hero__inner network-hero__inner">
+		<div class="industry-hero__copy">
+			<h1 data-split class="industry-hero__title">
+				<HeadingText text={title} />
+			</h1>
+			<p class="industry-hero__lead">{description}</p>
+			<div class="industry-hero__actions">
+				<Button href={ctaHref} variant="primary" size="md" className="no-underline">{ctaLabel}</Button>
+				{secondaryLabel && secondaryHref && (
+					<Button href={secondaryHref} variant="secondary" size="md" className="no-underline">{secondaryLabel}</Button>
+				)}
+			</div>
+		</div>
+	</div>
+</section>

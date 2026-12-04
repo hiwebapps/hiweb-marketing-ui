@@ -10,6 +10,8 @@ type FinalCtaProps = {
   primaryHref?: string;
   /** Opens the landing calendar instead of following primaryHref. */
   primaryOpensCalendar?: boolean;
+  /** Renders a button that opens the creator inquiry dialog. */
+  primaryOpensInquiry?: boolean;
   secondaryLabel?: string;
   secondaryHref?: string;
   /** Defaults to contacto so existing pages keep their anchor. */
@@ -19,6 +21,8 @@ type FinalCtaProps = {
   locale?: 'es' | 'en';
   /** Shared marquee photos. Empty keeps the current set. */
   images?: string[];
+  /** Dark centered close, without the photo marquee. */
+  plain?: boolean;
 };
 
 const DEFAULTS = {
@@ -125,33 +129,39 @@ export function FinalCta({
   primaryLabel = DEFAULTS[locale].primaryLabel,
   primaryHref = DEFAULTS[locale].primaryHref,
   primaryOpensCalendar = false,
+  primaryOpensInquiry = false,
   secondaryLabel,
   secondaryHref,
   anchorId = 'contacto',
   headingWidth,
   images,
+  plain = false,
 }: FinalCtaProps) {
   const width = headingProps(headingWidth);
   const rows = marqueeRows(images);
   return (
-    <section id={anchorId} className="final-cta" data-scroll-section={anchorId}>
+    <section id={anchorId} className={plain ? 'final-cta final-cta--plain' : 'final-cta'} data-scroll-section={anchorId}>
       <div className="final-cta__panel">
-        <div className="final-cta__marquee" aria-hidden="true">
-          {rows.map((cards, index) => (
-            <MarqueeRow key={index} cards={cards} reverse={index % 2 === 0} />
-          ))}
-        </div>
+        {plain ? null : (
+          <div className="final-cta__marquee" aria-hidden="true">
+            {rows.map((cards, index) => (
+              <MarqueeRow key={index} cards={cards} reverse={index % 2 === 0} />
+            ))}
+          </div>
+        )}
 
-        <div className="final-cta__veil" />
+        {plain ? null : <div className="final-cta__veil" />}
 
         <div
           className={['final-cta__content', width.className].filter(Boolean).join(' ')}
           style={width.style}
           data-heading-width={width['data-heading-width']}
         >
-          <Badge variant="lime" tone="on-ink">
-            {badge}
-          </Badge>
+          {plain || !badge ? null : (
+            <Badge variant="lime" tone="on-ink">
+              {badge}
+            </Badge>
+          )}
           <h2 data-split className="final-cta__title">
             <HeadingText text={title} />
           </h2>
@@ -159,6 +169,10 @@ export function FinalCta({
           <div className="final-cta__actions">
             {primaryOpensCalendar ? (
               <Button type="button" variant="primary" size="md" className="no-underline" data-cal="">
+                {primaryLabel}
+              </Button>
+            ) : primaryOpensInquiry ? (
+              <Button type="button" variant="primary" size="md" className="no-underline" data-creator-inquiry="">
                 {primaryLabel}
               </Button>
             ) : (

@@ -21,6 +21,8 @@ export const RESERVED_SLUGS = [
   'lp',
   'gracias',
   'network',
+  'creadores',
+  'creators',
   'sitemap.xml',
   'robots.txt',
 ] as const;
