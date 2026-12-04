@@ -24,4 +24,5 @@ const gsap = chain();
 export default gsap;
 export const ScrollTrigger = gsap;
 export const SplitText = gsap;
+export const MotionPathPlugin = gsap;
 export const useGSAP = gsap;
