@@ -189,6 +189,7 @@ export const post = defineType({
         defineArrayMember({ type: 'table' }),
         defineArrayMember({ type: 'blogTable' }),
         defineArrayMember({ type: 'faqBlock' }),
+        defineArrayMember({ type: 'googleAdsCostCalculator' }),
         defineArrayMember({
           type: 'image',
           options: { hotspot: true },

@@ -1,0 +1,18 @@
+---
+import { GoogleAdsCostCalculator } from './GoogleAdsCostCalculator';
+
+interface Props {
+  node: {
+    _type?: string;
+    eyebrow?: string | null;
+    hint?: string | null;
+  };
+}
+
+const { node } = Astro.props;
+const lang = Astro.url.pathname.startsWith('/en/') ? 'en' : 'es';
+const eyebrow = typeof node.eyebrow === 'string' ? node.eyebrow : undefined;
+const hint = typeof node.hint === 'string' ? node.hint : undefined;
+---
+
+<GoogleAdsCostCalculator client:visible lang={lang} eyebrow={eyebrow} hint={hint} />

@@ -60,6 +60,7 @@ const HIDDEN_FROM_FALLBACK = [
   'calendarPage',
   'sitePage',
   'faqItem',
+  'googleAdsCostCalculator',
   'titledBlock',
   'industryPillar',
   'processStep',

@@ -4,6 +4,7 @@ import { calendarPage } from './calendarPage';
 import { contactPage } from './contactPage';
 import { beforeAfter } from './blocks/beforeAfter';
 import { faqBlock } from './blocks/faqBlock';
+import { googleAdsCostCalculator } from './blocks/googleAdsCostCalculator';
 import { landingSectionTypes } from './blocks/pageSections';
 import { lpSectionTypes } from './blocks/lpSections';
 import { instagramPhonePost } from './blocks/instagramPhone';
@@ -62,6 +63,7 @@ export const schemaTypes = [
   table,
   blogTable,
   faqBlock,
+  googleAdsCostCalculator,
   withVisibility(beforeAfter),
   ...landingSectionTypes,
   ...lpSectionTypes,
