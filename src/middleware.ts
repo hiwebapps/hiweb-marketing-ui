@@ -6,7 +6,7 @@ import { legacyEnglishPath } from './lib/legacy-en-paths';
 import { legacySpanishPath } from './lib/legacy-es-paths';
 import { readBinding, safeEqual } from './lib/runtime-env';
 import { ROBOTS_NOINDEX, shouldNoIndex } from './lib/seo';
-import { isStagingSite } from './lib/site-env';
+import { isNetworkPage, isStagingSite, showNetworkPages } from './lib/site-env';
 
 const STUDIO_FRAME_ANCESTORS = [
   "'self'",
@@ -57,7 +57,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
     return context.redirect(`${visiblePath}${context.url.search}`);
   }
   const path = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
-  if (!isStagingSite() && isInternalPage(path)) {
+  if ((!isStagingSite() && isInternalPage(path)) || (!showNetworkPages() && isNetworkPage(path))) {
     const rendered = await context.rewrite('/404');
     return withSiteHeaders(rendered, context.url.hostname, 404);
   }
@@ -77,7 +77,8 @@ export const onRequest = defineMiddleware(async (context, next) => {
     path === '/en/calendar' ||
     path === '/en/contact' ||
     path === '/en/portal' ||
-    path === '/en/404';
+    path === '/en/404' ||
+    isNetworkPage(path);
   // The English About page lives at /en/<slug>, and Studio owns the slug.
   const englishPageCandidate = !englishSection && /^\/en\/[^/]+$/.test(path);
   if (path.startsWith('/en/') && path !== '/en' && !englishSection && !englishPageCandidate) {

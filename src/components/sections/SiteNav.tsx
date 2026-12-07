@@ -4,6 +4,7 @@ import { useGSAP } from '@gsap/react';
 import { MOTION } from '../../lib/motion';
 import { fallbackNav, type SiteNavContent } from '../../lib/nav';
 import { CHROME, isRetiredCatalogPath, localePath, type Locale } from '../../lib/locale';
+import { showNetworkPages } from '../../lib/site-env';
 import { Button } from '../ui/Button';
 import { NavIcon } from './NavIcon';
 import './SiteNav.css';
@@ -12,14 +13,12 @@ gsap.registerPlugin(useGSAP);
 
 function withNetworkLink(model: SiteNavContent, locale: Locale): SiteNavContent {
   const href = localePath('/network', locale);
+  const without = model.bar.filter((item) => !(item.kind === 'link' && item.href.replace(/\/$/, '') === href));
+  if (!showNetworkPages()) return { ...model, bar: without };
   const cases = localePath('/portafolio', locale);
-  if (model.bar.some((item) => item.kind === 'link' && item.href.replace(/\/$/, '') === href)) return model;
   const link = { label: 'Hiweb Network', kind: 'link' as const, href };
-  const index = model.bar.findIndex((item) => item.kind === 'link' && item.href.replace(/\/$/, '') === cases);
-  const bar =
-    index === -1
-      ? [...model.bar, link]
-      : [...model.bar.slice(0, index + 1), link, ...model.bar.slice(index + 1)];
+  const index = without.findIndex((item) => item.kind === 'link' && item.href.replace(/\/$/, '') === cases);
+  const bar = index === -1 ? [...without, link] : [...without.slice(0, index + 1), link, ...without.slice(index + 1)];
   return { ...model, bar };
 }
 

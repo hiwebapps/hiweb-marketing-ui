@@ -85,7 +85,6 @@ export function fallbackNav(locale: Locale): SiteNavContent {
         indexHref: '',
       },
       { label: copy.cases, kind: 'link', href: localePath('/portafolio', locale) },
-      { label: 'Hiweb Network', kind: 'link', href: localePath('/network', locale) },
       { label: copy.blog, kind: 'link', href: localePath('/blog', locale) },
     ],
     ctaLabel: copy.audit,
