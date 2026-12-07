@@ -1,4 +1,5 @@
 import { AppError } from '../shared/errors';
+import { parseOpenAiSignals, type OpenAiSignals } from '../openai-signals';
 import { attributionFields, type LeadAttribution } from '../shared/lead-source';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -39,6 +40,7 @@ export type ContactLeadInput = {
   landing?: string;
   utm?: unknown;
   creator?: unknown;
+  openai?: unknown;
 };
 
 export type ContactLead = {
@@ -59,6 +61,7 @@ export type ContactLead = {
   landing?: string;
   utm?: LeadAttribution;
   creator?: PublicCreator;
+  openai?: OpenAiSignals;
 };
 
 function text(value: unknown, max: number): string | undefined {
@@ -170,5 +173,6 @@ export function validateContactLead(input: ContactLeadInput): ContactLead {
     landing: text(input.landing, 120),
     utm: attributionFields(input.utm),
     creator: parsePublicCreator(input.creator),
+    openai: parseOpenAiSignals(input.openai),
   };
 }

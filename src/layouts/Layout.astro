@@ -120,6 +120,37 @@ const jsonLdItems = rawJsonLd.map((item) => {
 		{trackVisits && (
 			<script is:inline define:vars={{ GTM_ID, CLARITY_ID, CLARITY_EARLY }}>
 				(function() {
+					// The thank-you pixel calls measure('lead_created') without an id.
+					// Reuse the id stored at submit so OpenAI collapses it with the server event.
+					var oaiqCurrent = window.oaiq;
+					function wrapOaiq(fn) {
+						if (!fn || fn.__hwEventId) return fn;
+						function wrapped() {
+							var args = Array.prototype.slice.call(arguments);
+							if (args[0] === 'measure' && args[1] === 'lead_created') {
+								var opts = args[3] || {};
+								if (!opts.event_id) {
+									try {
+										var id = sessionStorage.getItem('hw_oai_event_id');
+										if (id) args[3] = Object.assign({}, opts, { event_id: id });
+									} catch (e) {}
+								}
+							}
+							return fn.apply(this, args);
+						}
+						wrapped.q = fn.q;
+						wrapped.__hwEventId = true;
+						return wrapped;
+					}
+					try {
+						Object.defineProperty(window, 'oaiq', {
+							configurable: true,
+							enumerable: true,
+							get: function() { return oaiqCurrent; },
+							set: function(fn) { oaiqCurrent = wrapOaiq(fn); },
+						});
+					} catch (e) {}
+
 					var loaded = false;
 					var clarityLoaded = false;
 					function loadClarity() {

@@ -1,3 +1,4 @@
+import type { OpenAiSignals } from "../openai-signals";
 import type { LeadAttribution } from "../shared/lead-source";
 
 export type BookingStatus = "confirmed" | "cancelled";
@@ -33,6 +34,8 @@ export type BookingInput = {
   selectedTime: string;
   locale?: 'es' | 'en';
   utm?: LeadAttribution;
+  /** Match keys for OpenAI Ads. Stripped before the booking is stored. */
+  openai?: OpenAiSignals;
 };
 
 export type BookingRecord = {

@@ -150,6 +150,7 @@ const {
 
 <script>
   import { readAttribution } from '../../lib/attribution';
+  import { collectOpenAiSignals } from '../../lib/growth/openai-ads-client';
   import { getTurnstileToken, HONEYPOT_FIELD, preloadTurnstile } from '../../lib/growth/turnstile-client';
 
   function setupLandingLeadForms() {
@@ -223,6 +224,7 @@ const {
         const landingName = form.dataset.landingName || 'Diagnóstico B2B';
         const serviceTag = form.dataset.serviceTag || 'Diagnóstico Digital B2B';
         const utm = readAttribution();
+        const openai = await collectOpenAiSignals({ email, phone, firstName }, true);
 
         if (submitBtn) submitBtn.disabled = true;
         if (btnText) btnText.textContent = 'Enviando solicitud…';
@@ -244,6 +246,7 @@ const {
               budget,
               landing: landingName,
               utm,
+              openai,
             }),
           });
 
@@ -265,7 +268,7 @@ const {
           } catch {}
 
           // Redirección inmediata a /gracias
-          window.location.href = '/gracias';
+          window.location.href = '/gracias?origen=formulario';
         } catch (error: any) {
           if (statusText) {
             statusText.textContent = error.message || 'No pudimos enviar tus datos. Inténtalo de nuevo.';

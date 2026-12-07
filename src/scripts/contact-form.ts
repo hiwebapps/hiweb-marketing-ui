@@ -1,5 +1,6 @@
 /** Validates the contact form and posts it to /api/contact. Shared by /contacto and /en/contact. */
 import { readAttribution } from '../lib/attribution';
+import { collectOpenAiSignals } from '../lib/growth/openai-ads-client';
 import { getTurnstileToken, HONEYPOT_FIELD, preloadTurnstile } from '../lib/growth/turnstile-client';
 
 const form = document.querySelector('.contact-form');
@@ -61,6 +62,12 @@ if (form instanceof HTMLFormElement) {
 
     try {
       const turnstileToken = await getTurnstileToken();
+      const openai = await collectOpenAiSignals({
+        email: String(data.get('email') ?? ''),
+        phone: String(data.get('phone') ?? ''),
+        firstName: String(data.get('firstName') ?? ''),
+        lastName: String(data.get('lastName') ?? ''),
+      });
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -78,6 +85,7 @@ if (form instanceof HTMLFormElement) {
           project: data.get('project'),
           landing: window.location.pathname,
           utm: readAttribution(),
+          openai,
         }),
       });
       const result = (await response.json().catch(() => ({}))) as { error?: string };

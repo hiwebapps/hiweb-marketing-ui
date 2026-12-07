@@ -7,6 +7,7 @@ import { jsonError } from '../../lib/growth/api/response';
 import { enforceRateLimit } from '../../lib/growth/api/rate-limit';
 import { verifyTurnstile } from '../../lib/growth/api/turnstile';
 import { HONEYPOT_FIELD } from '../../lib/growth/turnstile-client';
+import { mergeOpenAiSignals, requestMatchContext } from '../../lib/growth/openai-signals';
 import { AppError } from '../../lib/growth/shared/errors';
 
 export const prerender = false;
@@ -51,7 +52,13 @@ export const POST: APIRoute = async ({ request }) => {
       });
     }
 
-    await dispatchContactWebhook(buildContactN8nPayload({ leadId, lead }));
+    await dispatchContactWebhook(
+      buildContactN8nPayload({
+        leadId,
+        lead,
+        openai: mergeOpenAiSignals(lead.openai, requestMatchContext(request)),
+      }),
+    );
     return Response.json({ leadId });
   } catch (error) {
     return jsonError(error);

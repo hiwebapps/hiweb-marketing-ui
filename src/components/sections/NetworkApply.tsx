@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { NetworkCopy, NetworkLocale } from '../../data/network';
 import { readAttribution } from '../../lib/attribution';
+import { collectOpenAiSignals } from '../../lib/growth/openai-ads-client';
 import { getTurnstileToken, HONEYPOT_FIELD, HONEYPOT_STYLE } from '../../lib/growth/turnstile-client';
 import { Badge, Button, Checkbox, SelectField, TextArea, TextField } from '../ui';
 import { SectionBand } from './primitives/SectionBand';
@@ -230,6 +231,12 @@ export function NetworkApply({ copy, locale }: NetworkApplyProps) {
 
     try {
       const turnstileToken = await getTurnstileToken();
+      const openai = await collectOpenAiSignals({
+        email: draft.email,
+        phone: draft.phone,
+        firstName: draft.firstName,
+        lastName: draft.lastName,
+      });
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -249,6 +256,7 @@ export function NetworkApply({ copy, locale }: NetworkApplyProps) {
           city: draft.city.trim(),
           landing: 'Hiweb Network',
           utm: readAttribution(),
+          openai,
           creator: draft.portafolio
             ? {
                 publish: true,

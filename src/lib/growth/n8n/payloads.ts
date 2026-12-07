@@ -12,6 +12,7 @@ import type { BookingRecord } from "../calendar/types";
 import type { QuizLeadInput, QuizScoreResult } from "../quiz/types";
 import { LP_SERVICES } from "../../../data/lp/catalog";
 import type { ContactLead } from "../contact/validators";
+import type { OpenAiSignals } from "../openai-signals";
 import { classifyLeadSource, type LeadSource } from "../shared/lead-source";
 
 const SERVICE_NAMES = new Map(LP_SERVICES.map((item) => [item.slug, item.name]));
@@ -70,7 +71,7 @@ function slack(value: string | undefined | null): string {
   return String(value ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
-export function buildContactN8nPayload(input: { leadId: string; lead: ContactLead }) {
+export function buildContactN8nPayload(input: { leadId: string; lead: ContactLead; openai?: OpenAiSignals }) {
   const { lead } = input;
   const name = [lead.firstName, lead.lastName].filter(Boolean).join(" ");
   const source = classifyLeadSource(lead.utm);
@@ -158,6 +159,7 @@ export function buildContactN8nPayload(input: { leadId: string; lead: ContactLea
     },
     submittedAt: new Date().toISOString(),
     ...(lead.creator ? { creator: lead.creator } : {}),
+    ...(input.openai ? { openai: input.openai } : {}),
   };
 }
 
@@ -247,6 +249,7 @@ function buildCalendarEventDescription(booking: BookingRecord): string {
 export function buildCalendarN8nPayload(input: {
   event: "calendar.booked" | "calendar.cancelled";
   booking: BookingRecord;
+  openai?: OpenAiSignals;
 }) {
   const { booking, event } = input;
   const serviceLabel = getServiceLabel(booking.service);
@@ -315,6 +318,7 @@ export function buildCalendarN8nPayload(input: {
       };
     };
     submittedAt: string;
+    openai?: OpenAiSignals;
   } = {
     event,
     bookingId: booking.id,
@@ -347,6 +351,7 @@ export function buildCalendarN8nPayload(input: {
       ),
     },
     submittedAt: new Date().toISOString(),
+    ...(input.openai ? { openai: input.openai } : {}),
   };
 
   const calendarTitle = `${serviceLabel} — ${booking.name}`;

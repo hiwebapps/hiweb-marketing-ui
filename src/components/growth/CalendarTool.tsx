@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { readAttribution } from '../../lib/attribution';
+import { collectOpenAiSignals } from '../../lib/growth/openai-ads-client';
 import type { SiteIdentity } from '../../lib/site-identity';
 import {
   canNavigateMonth,
@@ -113,6 +114,13 @@ export function CalendarTool({ copy, site, embedded = false, successHref }: Cale
     setError('');
     try {
       const turnstileToken = await getTurnstileToken();
+      const [firstName, ...rest] = name.trim().split(/\s+/);
+      const openai = await collectOpenAiSignals({
+        email,
+        phone,
+        firstName,
+        lastName: rest.join(' '),
+      });
       const response = await bookAppointment(
         {
           name,
@@ -126,6 +134,7 @@ export function CalendarTool({ copy, site, embedded = false, successHref }: Cale
           selectedTime: time,
           locale: copy.locale,
           utm: readAttribution(),
+          openai,
         },
         { turnstileToken, [HONEYPOT_FIELD]: trap },
       );

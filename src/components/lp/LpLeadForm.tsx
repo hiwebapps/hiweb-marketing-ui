@@ -3,6 +3,7 @@ import { LP_SERVICES } from '../../data/lp/catalog';
 import { LP_FORM_DEFAULTS } from '../../data/lp/defaults';
 import { normalizeInstagramHandle } from '../../lib/growth/contact/validators';
 import { readAttribution } from '../../lib/attribution';
+import { collectOpenAiSignals } from '../../lib/growth/openai-ads-client';
 import { getTurnstileToken, HONEYPOT_FIELD, HONEYPOT_STYLE, preloadTurnstile } from '../../lib/growth/turnstile-client';
 import { Button } from '../ui/Button';
 import { TextField } from '../ui/TextField';
@@ -121,6 +122,10 @@ export function LpLeadForm({
     if (message || sending) return;
     setSending(true);
     const utm = readAttribution();
+    const openai = await collectOpenAiSignals(
+      { email, phone, firstName, lastName },
+      true,
+    );
     const site = website.trim();
     const handle = normalizeInstagramHandle(instagram);
     try {
@@ -145,6 +150,7 @@ export function LpLeadForm({
           companySize,
           landing: landingName,
           utm,
+          openai,
         }),
       });
       if (!response.ok) {

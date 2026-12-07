@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react';
 import type { CreatorLocale } from '../../data/creators';
 import { getCreatorsCopy } from '../../data/creators';
 import { readAttribution } from '../../lib/attribution';
+import { collectOpenAiSignals } from '../../lib/growth/openai-ads-client';
 import { HONEYPOT_FIELD, getTurnstileToken } from '../../lib/growth/turnstile-client';
 import { Button, Checkbox, TextArea, TextField } from '../ui';
 
@@ -53,6 +54,12 @@ export function CreatorInquiry({ locale, creatorName, onClose }: CreatorInquiryP
     try {
       const turnstileToken = await getTurnstileToken();
       const [firstName, ...rest] = name.trim().split(/\s+/);
+      const openai = await collectOpenAiSignals({
+        email,
+        phone,
+        firstName,
+        lastName: rest.join(' '),
+      });
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -68,6 +75,7 @@ export function CreatorInquiry({ locale, creatorName, onClose }: CreatorInquiryP
           project: project.slice(0, 4000),
           landing: 'Hiweb Network — marca',
           utm: readAttribution(),
+          openai,
         }),
       });
       if (!response.ok) throw new Error('send');
