@@ -127,6 +127,8 @@ function mapSection(raw: Record<string, unknown>): LpSection | null {
       formCountries: stringsOr(raw.formCountries, LP_FORM_DEFAULTS.formCountries),
       formSizes: stringsOr(raw.formSizes, LP_FORM_DEFAULTS.formSizes),
       formBudgets: stringsOr(raw.formBudgets, LP_FORM_DEFAULTS.formBudgets),
+      videoUrl: text(raw.videoUrl) || undefined,
+      videoPoster: text(raw.videoPoster) || undefined,
     };
   }
 

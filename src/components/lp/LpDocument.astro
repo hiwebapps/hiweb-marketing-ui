@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import { getCalendarPage, getCases, getIndustries, getSiteSettings } from '../../lib/content';
+import { LP_FORM_DEFAULTS } from '../../data/lp/defaults';
 import type { LpPage, LpSection } from '../../lib/content/lp-types';
 import { pickLpPortfolio, portfolioCandidates } from '../../lib/content/lp-portfolio';
 import { LpChrome } from './LpChrome';
@@ -26,6 +27,23 @@ if (cases.length > 0 && calculatorAt >= 0) rest.splice(calculatorAt, 0, ...cases
 const sections = cases.length > 0 && calculatorAt >= 0 ? rest : prepared;
 const calendar = await getCalendarPage('es');
 const site = await getSiteSettings();
+const hero = page.sections.find((section) => section._type === 'lpHero');
+const lead = hero?._type === 'lpHero'
+	? {
+			landingName: hero.landingName,
+			interests: hero.interests,
+			formMessageTab: hero.formMessageTab,
+			formCallTab: hero.formCallTab,
+			formTitle: hero.formTitle,
+			formSubtitle: hero.formSubtitle,
+			formSizes: hero.formSizes,
+			formBudgets: hero.formBudgets,
+		}
+	: {
+			landingName: page.title,
+			interests: [],
+			...LP_FORM_DEFAULTS,
+		};
 
 type StageBlock = {
 	id: string;
@@ -73,6 +91,7 @@ for (let index = 0; index < sections.length; index += 1) {
 			calendarCopy={page.calendar}
 			calendar={calendar}
 			site={site}
+			lead={lead}
 		/>
 	</div>
 </Layout>

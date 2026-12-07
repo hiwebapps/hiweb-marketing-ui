@@ -12,6 +12,7 @@ const LP_PAGE_QUERY = `*[_type == "lpPage" && path == $path][0]{
     ...,
     _type == "lpCaseCards" => { "caseSlugs": caseRefs[]->slug.current },
     _type == "faqSection" => { "faqRefs": faqRefs[]->{ question, answer } },
+    _type == "lpHero" => { "videoUrl": video.asset->url, "videoPoster": videoPoster.asset->url },
     _type == "processPhases" => { "phases": phases[]{ ..., "icon": coalesce(iconImage.asset->url, icon) } }
   }
 }`;

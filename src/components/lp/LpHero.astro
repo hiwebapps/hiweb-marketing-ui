@@ -1,7 +1,6 @@
 ---
 import type { LpHeroSection } from '../../lib/content/lp-types';
 import { Button } from '../ui';
-import { LpLeadForm } from './LpLeadForm';
 import '../sections/HeroStudioA.css';
 import './lp.css';
 
@@ -10,6 +9,7 @@ interface Props {
 }
 
 const { section } = Astro.props;
+const videoSrc = section.videoUrl || (import.meta.env.DEV ? '/videos/lp-hero.webm' : '');
 ---
 
 <section class="lp-hero">
@@ -20,7 +20,7 @@ const { section } = Astro.props;
 			<h1 class="hero-studio-a__title">{section.title}</h1>
 			<p class="mt-5 !text-lg !leading-relaxed !text-white/70">{section.description}</p>
 			<div class="mt-8 flex flex-wrap items-center gap-3">
-				<Button type="button" variant="primary" size="md" data-cal="" client:load>{section.primaryLabel}</Button>
+				<Button type="button" variant="primary" size="md" data-lead="" client:load>{section.primaryLabel}</Button>
 				<Button href={section.whatsappHref} variant="secondary" size="md" className="no-underline" target="_blank" rel="noopener noreferrer" client:load>{section.secondaryLabel}</Button>
 			</div>
 			{section.trust ? (
@@ -37,22 +37,32 @@ const { section } = Astro.props;
 			) : null}
 		</div>
 
-		<div class="lp-form-card w-full min-w-0 justify-self-stretch p-4 sm:p-5" id="contacto">
-			<div class="lp-tabs" aria-label="Forma de contacto">
-				<span class="lp-tabs__current">{section.formMessageTab}</span>
-				<button type="button" data-cal>{section.formCallTab}</button>
-			</div>
-			<div class="mt-4">
-				<p class="font-sans text-lg font-semibold tracking-tight text-ink">{section.formTitle}</p>
-				<p class="mt-1 mb-3 text-sm text-muted">{section.formSubtitle}</p>
-				<LpLeadForm
-					client:load
-					landingName={section.landingName}
-					interests={section.interests}
-					sizes={section.formSizes}
-					budgets={section.formBudgets}
-				/>
-			</div>
-		</div>
+		{videoSrc ? (
+			<figure class="lp-hero__media">
+				<video
+					class="lp-hero__video"
+					src={videoSrc}
+					poster={section.videoPoster}
+					muted
+					loop
+					playsinline
+					autoplay
+					controls
+					preload="metadata"
+					aria-label={section.title}
+				></video>
+			</figure>
+		) : null}
 	</div>
 </section>
+
+<script>
+	const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+	const sync = () => {
+		document.querySelectorAll<HTMLVideoElement>('.lp-hero__video').forEach((node) => {
+			if (reduce.matches) node.pause();
+		});
+	};
+	sync();
+	reduce.addEventListener('change', sync);
+</script>

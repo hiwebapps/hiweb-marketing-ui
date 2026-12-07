@@ -146,9 +146,7 @@ export function RoiCalculator(section: Extract<LpSection, { _type: 'roiCalculato
       `→ ${count.format(result.leads)} leads, ${formatClients(result.clients)} clientes, ventas ${money.format(result.revenue)}, ROI ${formatRoi(result.roi)}`,
     ].join(' · ');
     window.dispatchEvent(new CustomEvent('lp-roi-scenario', { detail: { summary, investment } }));
-    const form = document.getElementById('contacto');
-    if (form) form.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    else document.querySelector<HTMLElement>('[data-cal]')?.click();
+    window.dispatchEvent(new CustomEvent('lp-open-lead'));
   };
 
   return (

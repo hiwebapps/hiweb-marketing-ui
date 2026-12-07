@@ -73,6 +73,8 @@ export type LpHeroSection = LpSectionBase & {
   formCountries: string[];
   formSizes: string[];
   formBudgets: string[];
+  videoUrl?: string;
+  videoPoster?: string;
 };
 
 export type LpLogo = LpImage;
