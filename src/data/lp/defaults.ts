@@ -4,10 +4,10 @@ export const LP_FORM_DEFAULTS = {
   formMessageTab: 'Escribir mensaje',
   formCallTab: 'Agendar llamada',
   formTitle: 'Cuéntanos de tu empresa',
-  formSubtitle: 'Dos pasos. Sin compromiso.',
+  formSubtitle: 'Un paso. Sin compromiso.',
   formCountries: ['México', 'Estados Unidos', 'Canadá', 'Otro'],
   formSizes: ['1 a 14 personas', '15 a 50 personas', '51 a 200 personas', 'Más de 200 personas'],
-  formBudgets: ['+$10,000', '+$15,000', '+$30,000', '+$60,000', 'Personalizado'],
+  formBudgets: ['+$5,000', '+$10,000', '+$15,000', '+$30,000', '+$60,000', 'Personalizado'],
 };
 
 export const LP_CALENDAR_DEFAULTS: LpCalendarCopy = {

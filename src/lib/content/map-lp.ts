@@ -120,13 +120,27 @@ function mapSection(raw: Record<string, unknown>): LpSection | null {
       formMessageTab: text(raw.formMessageTab) || LP_FORM_DEFAULTS.formMessageTab,
       formCallTab: text(raw.formCallTab) || LP_FORM_DEFAULTS.formCallTab,
       formTitle: text(raw.formTitle) || LP_FORM_DEFAULTS.formTitle,
-      formSubtitle:
-        text(raw.formSubtitle) === 'Cuatro pasos. Sin compromiso.'
-          ? LP_FORM_DEFAULTS.formSubtitle
-          : text(raw.formSubtitle) || LP_FORM_DEFAULTS.formSubtitle,
+      formSubtitle: (() => {
+        const subtitle = text(raw.formSubtitle);
+        if (
+          !subtitle ||
+          subtitle === 'Cuatro pasos. Sin compromiso.' ||
+          subtitle === 'Dos pasos. Sin compromiso.'
+        ) {
+          return LP_FORM_DEFAULTS.formSubtitle;
+        }
+        return subtitle;
+      })(),
       formCountries: stringsOr(raw.formCountries, LP_FORM_DEFAULTS.formCountries),
       formSizes: stringsOr(raw.formSizes, LP_FORM_DEFAULTS.formSizes),
-      formBudgets: stringsOr(raw.formBudgets, LP_FORM_DEFAULTS.formBudgets),
+      formBudgets: (() => {
+        const items = strings(raw.formBudgets);
+        const legacy = ['+$10,000', '+$15,000', '+$30,000', '+$60,000', 'Personalizado'];
+        if (!items.length || (items.length === legacy.length && items.every((item, i) => item === legacy[i]))) {
+          return LP_FORM_DEFAULTS.formBudgets;
+        }
+        return items;
+      })(),
       videoUrl: text(raw.videoUrl) || undefined,
       videoPoster: text(raw.videoPoster) || undefined,
     };

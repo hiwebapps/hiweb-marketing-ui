@@ -10,7 +10,7 @@ import { LpLeadForm } from './LpLeadForm';
 
 type LpLead = Pick<
   LpHeroSection,
-  'landingName' | 'interests' | 'formMessageTab' | 'formCallTab' | 'formTitle' | 'formSubtitle' | 'formSizes' | 'formBudgets'
+  'landingName' | 'interests' | 'formMessageTab' | 'formCallTab' | 'formTitle' | 'formSubtitle' | 'formBudgets'
 >;
 
 type LpChromeProps = {
@@ -125,7 +125,6 @@ export function LpChrome({ picker, autoOpen = false, calendarCopy, calendar, sit
             <LpLeadForm
               landingName={lead.landingName}
               interests={lead.interests}
-              sizes={lead.formSizes}
               budgets={lead.formBudgets}
             />
           </div>
