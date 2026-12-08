@@ -17,6 +17,7 @@ export const SEO_TYPES = [
   'contactPage',
   'calendarPage',
   'landingPage',
+  'cityLanding',
   'post',
   'industriesIndex',
   'servicesIndex',
@@ -34,6 +35,7 @@ export const TYPE_LABELS: Record<string, string> = {
   contactPage: 'Contacto',
   calendarPage: 'Calendario',
   landingPage: 'Landing',
+  cityLanding: 'Landing ciudad',
   post: 'Blog',
   industriesIndex: 'Índice de industrias',
   servicesIndex: 'Índice de servicios',
@@ -95,7 +97,7 @@ export type SeoEntry = {
   missingIndustryLink: boolean;
 };
 
-export const SEO_QUERY = `*[_type in ["homePage","aboutPage","service","industry","caseStudy","contactPage","calendarPage","landingPage","post","industriesIndex","servicesIndex","blogIndex","casesIndex","legalPage"]]{
+export const SEO_QUERY = `*[_type in ["homePage","aboutPage","service","industry","caseStudy","contactPage","calendarPage","landingPage","cityLanding","post","industriesIndex","servicesIndex","blogIndex","casesIndex","legalPage"]]{
   _id,
   _type,
   title,

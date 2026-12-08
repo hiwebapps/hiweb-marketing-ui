@@ -256,6 +256,7 @@ const navPagePath = /* groq */ `{
     _type == "post" && defined(slug.current) && (locale == "en" || _id match "*-en") => "/en/blogs/" + slug.current,
     _type == "post" && defined(slug.current) => "/blog/" + slug.current,
     _type == "landingPage" && defined(slug.current) => "/" + slug.current,
+    _type == "cityLanding" && defined(slug.current) => "/estados/" + slug.current,
     _type == "industriesIndex" && (locale == "en" || _id match "*-en") => "/en/industries",
     _type == "industriesIndex" => "/industrias",
     _type == "servicesIndex" && (locale == "en" || _id match "*-en") => "/en/services",
@@ -1171,6 +1172,60 @@ export const landingBySlugQuery = defineQuery(`*[
     },
     _type == "industryGrid" => {
       "cards": items[] ${industryCardProjection}
+    },
+    "cases": cases[]->${landingCaseProjection},
+    "people": people[]->${landingPersonProjection},
+    "faqFromLibrary": faqRefs[]->{ question, answer },
+    ${beforeAfterProjection}
+  },
+  ${seoProjection}
+}`);
+
+export const cityLandingsQuery = defineQuery(`*[
+  _type == "cityLanding" && defined(slug.current)
+] | order(title asc) {
+  "id": slug.current,
+  title,
+  city,
+  "slug": slug.current,
+  ${seoProjection}
+}`);
+
+export const cityLandingBySlugQuery = defineQuery(`*[
+  _type == "cityLanding" && slug.current == $slug
+][0]{
+  "id": slug.current,
+  title,
+  city,
+  "slug": slug.current,
+  sections[]{
+    ...,
+    image ${imageProjection},
+    cta{ label, href },
+    primaryCta{ label, href },
+    secondaryCta{ label, href },
+    pillars[]{ title, description, icon, accent, href },
+    phases[]{ index, title, description, ${processIconField} },
+    metrics[]{ valor, label, prefix, suffix, decimals, antes, despues },
+    items[]{ question, answer },
+    badges[]{ label, variant },
+    tabs[]{
+      ...,
+      image ${imageProjection},
+      cta{ label, href }
+    },
+    "services": services[]->{ "id": slug.current, nombre, tagline },
+    _type == "homeHero" => {
+      title,
+      lead,
+      primaryCta{ label, href },
+      secondaryCta{ label, href },
+      cases[]->{
+        "id": slug.current,
+        cliente,
+        "industriaId": industria->slug.current,
+        "ogImage": coalesce(sections[_type == "caseHero"][0].imagen ${imageProjection}, ogImage ${imageProjection})
+      }
     },
     "cases": cases[]->${landingCaseProjection},
     "people": people[]->${landingPersonProjection},

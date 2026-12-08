@@ -66,6 +66,7 @@ export function pagePath(type: string, id: string, doc: { locale?: string; slug?
   if (type === 'caseStudy' && slug) return english ? `/en/success-stories/${slug}` : `/portafolio/${slug}`;
   if (type === 'post' && slug) return english ? `/en/blogs/${slug}` : `/blog/${slug}`;
   if (type === 'landingPage' && slug) return `/${slug}`;
+  if (type === 'cityLanding' && slug) return `/estados/${slug}`;
   if (type === 'industriesIndex') return english ? '/en/industries' : '/industrias';
   if (type === 'servicesIndex') return english ? '/en/services' : '/servicios';
   if (type === 'blogIndex') return english ? '/en/blogs' : '/blog';
@@ -87,7 +88,7 @@ export function fallbackTitle(type: string, doc: PageMetaDoc) {
   if (type === 'caseStudy') return (doc.titulo || doc.cliente || 'Hiweb Marketing').trim();
   if (type === 'contactPage') return 'Contacto — Hiweb Marketing';
   if (type === 'calendarPage') return english ? 'Schedule a meeting — Hiweb Marketing' : 'Agenda una cita — Hiweb Marketing';
-  if (type === 'landingPage') return name ? `${name} — Hiweb Marketing` : 'Hiweb Marketing';
+  if (type === 'landingPage' || type === 'cityLanding') return name ? `${name} — Hiweb Marketing` : 'Hiweb Marketing';
   if (type === 'post') return name ? `${name} — Hiweb` : 'Hiweb';
   if (type === 'industriesIndex') return name || (english ? 'Industries — Hiweb Marketing' : 'Industrias — Hiweb Marketing');
   if (type === 'servicesIndex') return name || (english ? 'Services — Hiweb Marketing' : 'Servicios — Hiweb Marketing');
@@ -108,7 +109,7 @@ export function publishedDescription(type: string, doc: PageMetaDoc) {
   if (type === 'service') return doc.tagline?.trim() || '';
   if (type === 'industry') return doc.heroDescription?.trim() || doc.tagline?.trim() || '';
   if (type === 'caseStudy') return doc.resumen?.trim() || '';
-  if (type === 'landingPage') return doc.title?.trim() || '';
+  if (type === 'landingPage' || type === 'cityLanding') return doc.title?.trim() || '';
   if (type === 'contactPage' || type === 'sitePage' || type === 'calendarPage') return doc.description?.trim() || '';
   if (type === 'homePage') return DEFAULT_DESCRIPTION;
   if (type === 'aboutPage') return doc.heroDescription?.trim() || DEFAULT_DESCRIPTION;

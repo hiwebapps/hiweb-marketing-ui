@@ -43,6 +43,8 @@ const HIDDEN_FROM_FALLBACK = [
   'faq',
   'testimonial',
   'landingPage',
+  'cityLanding',
+  'industryTabs',
   'lpPage',
   'lpHero',
   'logoMarquee',
@@ -607,6 +609,42 @@ export const structure: StructureResolver = (S, context) => {
                 .id('page-diagnostico')
                 .child(
                   S.document().schemaType('sitePage').documentId('page-diagnostico').title('Diagnóstico de marketing digital'),
+                ),
+              S.listItem()
+                .title('Landing Ciudades')
+                .id('landing-ciudades')
+                .child(
+                  S.list()
+                    .title('Landing Ciudades')
+                    .items([
+                      S.listItem()
+                        .title('Mérida')
+                        .id('cityLanding-merida')
+                        .child(
+                          S.document()
+                            .schemaType('cityLanding')
+                            .documentId('cityLanding-merida')
+                            .title('Mérida'),
+                        ),
+                      S.listItem()
+                        .title('Monterrey')
+                        .id('cityLanding-monterrey')
+                        .child(
+                          S.document()
+                            .schemaType('cityLanding')
+                            .documentId('cityLanding-monterrey')
+                            .title('Monterrey'),
+                        ),
+                      S.listItem()
+                        .title('Cancún')
+                        .id('cityLanding-cancun')
+                        .child(
+                          S.document()
+                            .schemaType('cityLanding')
+                            .documentId('cityLanding-cancun')
+                            .title('Cancún'),
+                        ),
+                    ]),
                 ),
             ],
           }),

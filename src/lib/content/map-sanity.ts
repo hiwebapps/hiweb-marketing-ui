@@ -11,6 +11,8 @@ import type {
   FaqItem,
   HomeCopy,
   IndustryRecord,
+  CityLandingPage,
+  CityLandingSection,
   LandingCta,
   LandingPage,
   LandingSection,
@@ -1750,9 +1752,82 @@ export function mapLandingSection(doc: Record<string, unknown>): LandingSection 
         description: doc.description ? String(doc.description) : undefined,
         cta: asCta(doc.cta),
       };
+    case 'industryTabs': {
+      const tabs = Array.isArray(doc.tabs)
+        ? (doc.tabs as Array<Record<string, unknown>>)
+            .map((tab, index) => {
+              const label = tab.label ? String(tab.label) : '';
+              const title = tab.title ? String(tab.title) : label;
+              if (!label && !title) return null;
+              const image = tab.image as CmsImage | undefined;
+              const points = Array.isArray(tab.points)
+                ? tab.points.map((point) => String(point)).filter(Boolean)
+                : undefined;
+              return {
+                id: String(tab._key ?? `${label || title}-${index}`),
+                label: label || title,
+                accent: tab.accent ? String(tab.accent) : undefined,
+                image: imageUrl(image) ?? undefined,
+                imageAlt: imageAlt(image),
+                title: title || label,
+                description: tab.description ? String(tab.description) : undefined,
+                points,
+                startWith: tab.startWith ? String(tab.startWith) : undefined,
+                weMeasure: tab.weMeasure ? String(tab.weMeasure) : undefined,
+                cta: asCta(tab.cta),
+              };
+            })
+            .filter((tab): tab is NonNullable<typeof tab> => Boolean(tab))
+        : [];
+      return {
+        _type: 'industryTabs',
+        eyebrow: doc.eyebrow ? String(doc.eyebrow) : undefined,
+        title: doc.title ? String(doc.title) : undefined,
+        description: doc.description ? String(doc.description) : undefined,
+        tone: asTone(doc.tone),
+        tabs,
+      };
+    }
     default:
       return null;
   }
+}
+
+function mapCityLandingSection(doc: Record<string, unknown>): CityLandingSection | null {
+  if (String(doc._type ?? '') === 'homeHero') {
+    const heroCases = asHeroCases(doc.cases) ?? [];
+    return withHeading(doc, {
+      _type: 'homeHero' as const,
+      title: doc.title ? String(doc.title) : undefined,
+      lead: doc.lead ? String(doc.lead) : undefined,
+      primaryCta: asCta(doc.primaryCta),
+      secondaryCta: asCta(doc.secondaryCta),
+      cases: heroCases.map((item) => ({
+        id: item.id,
+        cliente: item.cliente,
+        image: item.image,
+      })),
+    });
+  }
+  const mapped = mapLandingSection(doc);
+  return mapped ? withHeading(doc, mapped) : null;
+}
+
+export function mapCityLanding(doc: Record<string, unknown>): CityLandingPage {
+  const sections = Array.isArray(doc.sections)
+    ? doc.sections
+        .map((section) => mapCityLandingSection(section as Record<string, unknown>))
+        .filter((section): section is CityLandingSection => Boolean(section))
+    : [];
+
+  return {
+    id: String(doc.id ?? doc.slug ?? ''),
+    title: String(doc.title ?? ''),
+    city: String(doc.city ?? ''),
+    slug: String(doc.slug ?? doc.id ?? ''),
+    sections,
+    seo: seoOf(doc),
+  };
 }
 
 const PORTAL_MODULES = ['rrss', 'web', 'seo', 'docs', 'hilinks'] as const;

@@ -18,6 +18,7 @@ const PAGE_TYPES = [
   { type: 'caseStudy' },
   { type: 'post' },
   { type: 'landingPage' },
+  { type: 'cityLanding' },
   { type: 'legalPage' },
 ];
 

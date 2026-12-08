@@ -27,6 +27,8 @@ import {
   sanityIndustries,
   sanityIndustriesIndex,
   sanityIndustry,
+  sanityCityLanding,
+  sanityCityLandings,
   sanityLanding,
   sanityLandings,
   sanityNavigation,
@@ -38,12 +40,14 @@ import {
   sanityServices,
   sanitySocialBrands,
 } from './from-sanity';
-import { hydrateLanding, landingNeedsCatalogs } from './hydrate-landing';
+import { hydrateCityLanding, hydrateLanding, landingNeedsCatalogs } from './hydrate-landing';
+import { CITY_LANDING_FALLBACKS, cityLandingFallback } from '../../data/city-landings';
 import { DEFAULT_CALENDAR, type CalendarPageCopy } from './calendar-page';
 import { DEFAULT_CONTACT, type ContactPageCopy } from './contact';
 import type {
   AboutCopy,
   CaseRecord,
+  CityLandingPage,
   HomeCopy,
   IndustryRecord,
   LandingPage,
@@ -393,6 +397,54 @@ export async function landingStaticPaths() {
     .filter((entry): entry is LandingPage => Boolean(entry))
     .map((entry) => ({
       params: { slug: entry.id },
+      props: { entry },
+    }));
+}
+
+async function withCityLandingCatalogs(page: CityLandingPage): Promise<CityLandingPage> {
+  const needs = landingNeedsCatalogs(page);
+  const [services, industries, cases, people] = await Promise.all([
+    needs.services ? getServices() : Promise.resolve([]),
+    needs.industries ? getIndustries() : Promise.resolve([]),
+    needs.cases ? getCases() : Promise.resolve([]),
+    needs.people ? getPeople() : Promise.resolve([]),
+  ]);
+  return hydrateCityLanding(page, { services, industries, cases, people });
+}
+
+export async function getCityLandings(): Promise<CityLandingPage[]> {
+  return withFallback(
+    async () => {
+      const pages = await sanityCityLandings();
+      return pages.length ? pages : CITY_LANDING_FALLBACKS;
+    },
+    async () => CITY_LANDING_FALLBACKS,
+    (items) => items.length === 0,
+  );
+}
+
+export async function getCityLanding(slug: string): Promise<CityLandingPage | undefined> {
+  const fromSanity = await withFallback(
+    async () => {
+      const page = await sanityCityLanding(slug);
+      if (!page) return null;
+      return withCityLandingCatalogs(page);
+    },
+    async () => null,
+    (item) => !item,
+  );
+  if (fromSanity) return fromSanity;
+  const fallback = cityLandingFallback(slug);
+  return fallback ? withCityLandingCatalogs(fallback) : undefined;
+}
+
+export async function cityLandingStaticPaths() {
+  const pages = await getCityLandings();
+  const hydrated = await Promise.all(pages.map((page) => getCityLanding(page.slug || page.id)));
+  return hydrated
+    .filter((entry): entry is CityLandingPage => Boolean(entry))
+    .map((entry) => ({
+      params: { slug: entry.slug },
       props: { entry },
     }));
 }

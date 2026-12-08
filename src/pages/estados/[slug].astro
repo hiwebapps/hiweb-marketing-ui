@@ -1,0 +1,55 @@
+---
+export const prerender = true;
+
+import Layout from '../../layouts/Layout.astro';
+import CitySectionRenderer from '../../components/content/CitySectionRenderer.astro';
+import { cityLandingStaticPaths, getIndustries } from '../../lib/content';
+import { notFound, resolveEntry } from '../../lib/content/resolve-entry';
+import { breadcrumbSchema, faqSchema } from '../../lib/schema';
+import type { CityLandingPage } from '../../lib/content/types';
+import '../../components/sections/CaseStories.css';
+import '../../components/sections/FaqSection.css';
+import '../../components/sections/TeamGrid.css';
+import '../../components/sections/MetricsBand.css';
+
+export async function getStaticPaths() {
+	return cityLandingStaticPaths();
+}
+
+interface Props {
+	entry: CityLandingPage;
+}
+
+const slug = Astro.params.slug;
+const entry = await resolveEntry<CityLandingPage>(Astro.props.entry, slug, cityLandingStaticPaths);
+if (!entry) return notFound();
+const industries = await getIndustries();
+const industryName = Object.fromEntries(industries.map((item) => [item.id, item.data.nombre]));
+const sections = entry.sections.filter((section) => !section.hidden);
+const faqs = sections.flatMap((section) => (section._type === 'faqSection' ? section.items : []));
+---
+
+<Layout
+	title={entry.seo?.metaTitle ?? `${entry.title} — Hiweb Marketing`}
+	description={entry.seo?.metaDescription ?? entry.title}
+	ogImage={entry.seo?.ogImage}
+	noindex={entry.seo?.noindex}
+	canonical={entry.seo?.canonicalPath ?? `/estados/${entry.slug}`}
+	jsonLd={[
+		breadcrumbSchema([
+			{ name: 'Inicio', href: '/' },
+			{ name: entry.title, href: `/estados/${entry.slug}` },
+		]),
+		...(faqs.length ? [faqSchema(faqs)] : []),
+	]}
+>
+	<main>
+		{sections.map((section) => (
+			<CitySectionRenderer
+				section={section}
+				industryName={industryName}
+				groupName={`industry-tabs-${entry.slug}`}
+			/>
+		))}
+	</main>
+</Layout>

@@ -20,6 +20,8 @@ import {
   siteFaviconQuery,
   siteIdentityQuery,
   industryBySlugQuery,
+  cityLandingBySlugQuery,
+  cityLandingsQuery,
   landingBySlugQuery,
   landingsQuery,
   peopleQuery,
@@ -36,6 +38,7 @@ import {
   mapCase,
   mapHome,
   mapIndustry,
+  mapCityLanding,
   mapLanding,
   mapPerson,
   mapPortal,
@@ -50,6 +53,7 @@ import type { NavGroup, NavLink, SiteNavContent } from '../nav';
 import type {
   AboutCopy,
   CaseRecord,
+  CityLandingPage,
   HomeCopy,
   IndustryRecord,
   LandingPage,
@@ -632,4 +636,12 @@ export async function sanityLandings(): Promise<LandingPage[]> {
 
 export async function sanityLanding(slug: string): Promise<LandingPage | null> {
   return fetchOne(landingBySlugQuery, { slug }, mapLanding);
+}
+
+export async function sanityCityLandings(): Promise<CityLandingPage[]> {
+  return fetchList(cityLandingsQuery, mapCityLanding);
+}
+
+export async function sanityCityLanding(slug: string): Promise<CityLandingPage | null> {
+  return fetchOne(cityLandingBySlugQuery, { slug }, mapCityLanding);
 }

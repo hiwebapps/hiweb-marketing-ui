@@ -859,13 +859,55 @@ export type LandingSection = (
       description?: string;
       cta?: LandingCta;
     }
+  | {
+      _type: 'industryTabs';
+      eyebrow?: string;
+      title?: string;
+      description?: string;
+      tone?: 'canvas' | 'surface';
+      tabs: {
+        id: string;
+        label: string;
+        accent?: string;
+        image?: string;
+        imageAlt?: string;
+        title: string;
+        description?: string;
+        points?: string[];
+        startWith?: string;
+        weMeasure?: string;
+        cta?: LandingCta;
+      }[];
+    }
   | BeforeAfterBlock
 ) & { hidden?: boolean; headingWidth?: HeadingWidth };
+
+export type CityLandingHeroSection = {
+  _type: 'homeHero';
+  title?: string;
+  lead?: string;
+  primaryCta?: LandingCta;
+  secondaryCta?: LandingCta;
+  cases: { id: string; cliente: string; image?: string }[];
+  hidden?: boolean;
+  headingWidth?: HeadingWidth;
+};
+
+export type CityLandingSection = LandingSection | CityLandingHeroSection;
 
 export type LandingPage = {
   id: string;
   title: string;
   sections: LandingSection[];
+  seo?: SeoFields;
+};
+
+export type CityLandingPage = {
+  id: string;
+  title: string;
+  city: string;
+  slug: string;
+  sections: CityLandingSection[];
   seo?: SeoFields;
 };
 

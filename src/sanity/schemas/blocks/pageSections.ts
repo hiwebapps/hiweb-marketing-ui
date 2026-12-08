@@ -516,11 +516,101 @@ export const presenceMap = defineType({
   },
 });
 
+const INDUSTRY_TAB_ACCENTS = [
+  { title: 'Orange', value: 'orange' },
+  { title: 'Cyan', value: 'cyan' },
+  { title: 'Purple', value: 'purple' },
+  { title: 'Lime', value: 'lime' },
+  { title: 'Blue', value: 'blue' },
+  { title: 'Red', value: 'red' },
+  { title: 'Green', value: 'green' },
+  { title: 'Teal', value: 'teal' },
+];
+
+export const industryTabs = defineType({
+  name: 'industryTabs',
+  title: 'Industrias (tabs)',
+  type: 'object',
+  icon: EarthGlobeIcon,
+  fields: [
+    ...headerFields(),
+    toneField(),
+    defineField({
+      name: 'tabs',
+      title: 'Industrias',
+      type: 'array',
+      validation: (rule) => rule.min(1).max(12),
+      of: [
+        defineArrayMember({
+          type: 'object',
+          name: 'industryTab',
+          title: 'Industria',
+          fields: [
+            defineField({
+              name: 'label',
+              title: 'Etiqueta del tab',
+              type: 'string',
+              validation: (rule) => rule.required(),
+            }),
+            defineField({
+              name: 'accent',
+              title: 'Acento',
+              type: 'string',
+              options: { list: INDUSTRY_TAB_ACCENTS },
+              initialValue: 'orange',
+            }),
+            imageWithAlt({ name: 'image', title: 'Imagen' }),
+            defineField({
+              name: 'title',
+              title: 'Título del panel',
+              type: 'string',
+              validation: (rule) => rule.required(),
+            }),
+            defineField({ name: 'description', title: 'Descripción', type: 'text', rows: 2 }),
+            defineField({
+              name: 'points',
+              title: 'Puntos',
+              type: 'array',
+              of: [defineArrayMember({ type: 'string' })],
+              validation: (rule) => rule.max(6),
+            }),
+            defineField({
+              name: 'startWith',
+              title: 'Por dónde empezar',
+              type: 'text',
+              rows: 2,
+            }),
+            defineField({
+              name: 'weMeasure',
+              title: 'Qué medimos',
+              type: 'text',
+              rows: 2,
+            }),
+            defineField({ name: 'cta', title: 'CTA', type: 'cta' }),
+          ],
+          preview: {
+            select: { title: 'label', subtitle: 'title' },
+            prepare: ({ title, subtitle }) => ({
+              title: title || 'Industria',
+              subtitle: subtitle || '',
+            }),
+          },
+        }),
+      ],
+    }),
+  ],
+  preview: {
+    select: { title: 'title' },
+    prepare: ({ title }) => ({ title: title || 'Industrias (tabs)', subtitle: 'Tabs por industria' }),
+  },
+});
+
 export const landingSectionTypes = [
   pageHero,
   pillarGrid,
   serviceGrid,
   industryGrid,
+  industryTabs,
   processPhases,
   instagramPhone,
   caseStories,

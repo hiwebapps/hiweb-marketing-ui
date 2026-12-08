@@ -11,6 +11,7 @@ import { instagramPhonePost } from './blocks/instagramPhone';
 import { blogTable } from './blogTable';
 import { faq } from './faq';
 import { testimonial } from './testimonial';
+import { cityLanding } from './cityLanding';
 import { landingPage } from './landingPage';
 import { lpPage } from './lpPage';
 import { author, post } from './post';
@@ -109,6 +110,7 @@ export const schemaTypes = [
   faq,
   testimonial,
   landingPage,
+  cityLanding,
   lpPage,
   socialBrand,
 ];

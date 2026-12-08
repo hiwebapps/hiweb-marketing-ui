@@ -1,0 +1,232 @@
+---
+import { SectionBand } from './primitives/SectionBand';
+import { SectionHeader } from './primitives/SectionHeader';
+import { Button } from '../ui/Button';
+import './IndustryTabs.css';
+
+export type IndustryTabAccent =
+	| 'orange'
+	| 'cyan'
+	| 'purple'
+	| 'lime'
+	| 'blue'
+	| 'red'
+	| 'green'
+	| 'teal';
+
+export type IndustryTabItem = {
+	id: string;
+	label: string;
+	accent?: IndustryTabAccent | string;
+	image?: string;
+	imageAlt?: string;
+	title: string;
+	description?: string;
+	points?: string[];
+	startWith?: string;
+	weMeasure?: string;
+	ctaLabel?: string;
+	ctaHref?: string;
+};
+
+interface Props {
+	eyebrow?: string;
+	title?: string;
+	description?: string;
+	tone?: 'canvas' | 'surface';
+	headingWidth?: string;
+	tabs: IndustryTabItem[];
+	groupName?: string;
+}
+
+const {
+	eyebrow = 'Industrias',
+	title = 'Marketing para tu industria',
+	description,
+	tone = 'surface',
+	headingWidth,
+	tabs,
+	groupName = 'industry-tabs',
+} = Astro.props;
+
+const accents = new Set(['orange', 'cyan', 'purple', 'lime', 'blue', 'red', 'green', 'teal']);
+
+function asAccent(value?: string): IndustryTabAccent {
+	return accents.has(value || '') ? (value as IndustryTabAccent) : 'orange';
+}
+---
+
+{
+	tabs.length ? (
+		<SectionBand id="industrias" tone={tone}>
+			<SectionHeader
+				eyebrow={eyebrow}
+				title={title}
+				description={description}
+				badgeVariant="orange"
+				align="center"
+				constrained={false}
+				headingWidth={headingWidth}
+			/>
+
+			<div class="industry-tabs">
+				{
+					tabs.map((tab, index) => (
+						<input
+							class="industry-tabs__radio"
+							type="radio"
+							name={groupName}
+							id={`${groupName}-${tab.id}`}
+							checked={index === 0 ? true : undefined}
+						/>
+					))
+				}
+
+				<div class="industry-tabs__desktop" role="tablist" aria-label={title}>
+					{
+						tabs.map((tab) => (
+							<label
+								class="industry-tabs__tab"
+								for={`${groupName}-${tab.id}`}
+								data-accent={asAccent(tab.accent)}
+							>
+								{tab.label}
+							</label>
+						))
+					}
+				</div>
+
+				<div class="industry-tabs__stage">
+					{
+						tabs.map((tab) => (
+							<article
+								class="industry-tabs__panel"
+								data-accent={asAccent(tab.accent)}
+								aria-labelledby={`${groupName}-title-${tab.id}`}
+								data-for={tab.id}
+							>
+								{tab.image ? (
+									<figure class="industry-tabs__figure">
+										<img
+											src={tab.image}
+											alt={tab.imageAlt || tab.title}
+											width="640"
+											height="480"
+											loading="lazy"
+										/>
+									</figure>
+								) : (
+									<div class="industry-tabs__figure industry-tabs__figure--empty" aria-hidden="true" />
+								)}
+								<div class="industry-tabs__body">
+									<h3 class="industry-tabs__panel-title" id={`${groupName}-title-${tab.id}`}>
+										{tab.title}
+									</h3>
+									{tab.description ? <p class="industry-tabs__panel-lead">{tab.description}</p> : null}
+									{tab.points?.length ? (
+										<ol class="industry-tabs__points">
+											{tab.points.map((point) => (
+												<li>{point}</li>
+											))}
+										</ol>
+									) : null}
+									{(tab.startWith || tab.weMeasure) && (
+										<dl class="industry-tabs__meta">
+											{tab.startWith ? (
+												<div>
+													<dt>Por dónde empezar</dt>
+													<dd>{tab.startWith}</dd>
+												</div>
+											) : null}
+											{tab.weMeasure ? (
+												<div>
+													<dt>Qué medimos</dt>
+													<dd>{tab.weMeasure}</dd>
+												</div>
+											) : null}
+										</dl>
+									)}
+									{tab.ctaLabel && tab.ctaHref ? (
+										<Button href={tab.ctaHref} variant="primary" size="md">
+											{tab.ctaLabel}
+										</Button>
+									) : null}
+								</div>
+							</article>
+						))
+					}
+				</div>
+
+				<div class="industry-tabs__mobile">
+					{
+						tabs.map((tab, index) => (
+							<details class="industry-tabs__item" data-accent={asAccent(tab.accent)} open={index === 0 ? true : undefined}>
+								<summary class="industry-tabs__trigger">
+									<span>{tab.label}</span>
+									<span class="industry-tabs__chevron" aria-hidden="true">
+										<svg viewBox="0 0 16 16" fill="none">
+											<path
+												d="M6 3.5 11 8l-5 4.5"
+												stroke="currentColor"
+												stroke-width="1.6"
+												stroke-linecap="round"
+												stroke-linejoin="round"
+											/>
+										</svg>
+									</span>
+								</summary>
+								<div class="industry-tabs__collapse">
+									{tab.image ? (
+										<figure class="industry-tabs__figure">
+											<img
+												src={tab.image}
+												alt={tab.imageAlt || tab.title}
+												width="640"
+												height="480"
+												loading="lazy"
+											/>
+										</figure>
+									) : (
+										<div class="industry-tabs__figure industry-tabs__figure--empty" aria-hidden="true" />
+									)}
+									<div class="industry-tabs__body">
+										<h3 class="industry-tabs__panel-title">{tab.title}</h3>
+										{tab.description ? <p class="industry-tabs__panel-lead">{tab.description}</p> : null}
+										{tab.points?.length ? (
+											<ol class="industry-tabs__points">
+												{tab.points.map((point) => (
+													<li>{point}</li>
+												))}
+											</ol>
+										) : null}
+										{(tab.startWith || tab.weMeasure) && (
+											<dl class="industry-tabs__meta">
+												{tab.startWith ? (
+													<div>
+														<dt>Por dónde empezar</dt>
+														<dd>{tab.startWith}</dd>
+													</div>
+												) : null}
+												{tab.weMeasure ? (
+													<div>
+														<dt>Qué medimos</dt>
+														<dd>{tab.weMeasure}</dd>
+													</div>
+												) : null}
+											</dl>
+										)}
+										{tab.ctaLabel && tab.ctaHref ? (
+											<Button href={tab.ctaHref} variant="primary" size="md">
+												{tab.ctaLabel}
+											</Button>
+										) : null}
+									</div>
+								</div>
+							</details>
+						))
+					}
+				</div>
+			</div>
+		</SectionBand>
+	) : null
+}

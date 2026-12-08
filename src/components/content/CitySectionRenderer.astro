@@ -1,0 +1,65 @@
+---
+import SectionRenderer from './SectionRenderer.astro';
+import IndustryTabs from '../sections/IndustryTabs.astro';
+import { HeroStudioA } from '../sections/HeroStudioA';
+import type { CityLandingSection } from '../../lib/content/types';
+
+interface Props {
+	section: CityLandingSection;
+	industryName?: Record<string, string>;
+	groupName?: string;
+}
+
+const { section, industryName = {}, groupName = 'industry-tabs' } = Astro.props;
+
+function heroCardImage(src: string): string {
+	if (!src || !src.includes('cdn.sanity.io')) return src;
+	const [base] = src.split('?');
+	return `${base}?w=440&q=75&auto=format`;
+}
+---
+
+{section._type === 'homeHero' ? (
+	<HeroStudioA
+		client:load
+		title={section.title}
+		description={section.lead}
+		primaryLabel={section.primaryCta?.label}
+		primaryHref={section.primaryCta?.href}
+		secondaryLabel={section.secondaryCta?.label}
+		secondaryHref={section.secondaryCta?.href}
+		slides={section.cases
+			.filter((item) => item.image)
+			.map((item) => ({
+				image: heroCardImage(item.image as string),
+				title: item.cliente,
+				href: `/portafolio/${item.id}`,
+			}))}
+		headingWidth={section.headingWidth}
+	/>
+) : section._type === 'industryTabs' ? (
+	<IndustryTabs
+		eyebrow={section.eyebrow}
+		title={section.title}
+		description={section.description}
+		tone={section.tone}
+		headingWidth={section.headingWidth}
+		groupName={groupName}
+		tabs={section.tabs.map((tab) => ({
+			id: tab.id,
+			label: tab.label,
+			accent: tab.accent,
+			image: tab.image,
+			imageAlt: tab.imageAlt,
+			title: tab.title,
+			description: tab.description,
+			points: tab.points,
+			startWith: tab.startWith,
+			weMeasure: tab.weMeasure,
+			ctaLabel: tab.cta?.label,
+			ctaHref: tab.cta?.href,
+		}))}
+	/>
+) : (
+	<SectionRenderer section={section} industryName={industryName} />
+)}

@@ -152,6 +152,10 @@ export const resolve: PresentationPluginOptions['resolve'] = {
       route: '/:slug',
       filter: `_type == "landingPage" && slug.current == $slug && coalesce(locale, "es") == "es"`,
     },
+    {
+      route: '/estados/:slug',
+      filter: `_type == "cityLanding" && slug.current == $slug`,
+    },
   ]),
   locations: {
     homePage: defineLocations({
@@ -312,6 +316,18 @@ export const resolve: PresentationPluginOptions['resolve'] = {
       resolve: (doc) => ({
         locations: [
           { title: doc?.title || 'Página', href: doc?.slug ? `/${doc.slug}` : '/' },
+          { title: 'Inicio', href: '/' },
+        ],
+      }),
+    }),
+    cityLanding: defineLocations({
+      select: { title: 'title', slug: 'slug.current' },
+      resolve: (doc) => ({
+        locations: [
+          {
+            title: doc?.title || 'Landing ciudad',
+            href: doc?.slug ? `/estados/${doc.slug}` : '/',
+          },
           { title: 'Inicio', href: '/' },
         ],
       }),

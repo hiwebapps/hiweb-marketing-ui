@@ -3,7 +3,15 @@
  * (PUBLIC_SITE_INDEXABLE on and the request comes from hiwebmarketing.com).
  */
 import type { APIRoute } from 'astro';
-import { getAboutCopy, getCases, getIndustries, getLandings, getPosts, getServices } from '../lib/content';
+import {
+  getAboutCopy,
+  getCases,
+  getCityLandings,
+  getIndustries,
+  getLandings,
+  getPosts,
+  getServices,
+} from '../lib/content';
 import { loadCreators } from '../lib/content/creators';
 import { aboutPath } from '../lib/page-meta';
 import { isReservedSlug } from '../sanity/reservedSlugs';
@@ -37,6 +45,7 @@ export const GET: APIRoute = async ({ url, site }) => {
     posts,
     englishPosts,
     landings,
+    cityLandings,
     englishAbout,
     creators,
   ] = await Promise.all([
@@ -49,6 +58,7 @@ export const GET: APIRoute = async ({ url, site }) => {
     getPosts(),
     getPosts('en'),
     getLandings(),
+    getCityLandings(),
     getAboutCopy('en'),
     loadCreators(),
   ]);
@@ -88,6 +98,9 @@ export const GET: APIRoute = async ({ url, site }) => {
     ...listed(posts).map((item) => `/blog/${item.id}`),
     ...listed(englishPosts).map((item) => `/en/blogs/${item.id}`),
     ...landings.filter((item) => !isReservedSlug(item.id) && !item.seo?.noindex).map((item) => `/${item.id}`),
+    ...cityLandings
+      .filter((item) => !item.seo?.noindex)
+      .map((item) => `/estados/${item.slug || item.id}`),
   ].map((path) => urlXml(loc(origin, path)));
 
   const body = [

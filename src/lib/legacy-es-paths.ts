@@ -4,8 +4,6 @@ const PAGES: Record<string, string> = {
   '/cotiza-ahora/ads': '/calendario',
   // Webflow ads landing, still linked from two English posts.
   '/ads/desarrollo-de-sitios-web': '/servicios/agencia-de-desarrollo-web',
-  '/estados/agencia-de-marketing-digital-en-monterrey': '/',
-  '/estados/agencia-de-marketing-digital-en-cancun': '/',
   '/servicios/agencia-posicionamiento-seo': '/servicios/agencia-seo',
   '/servicios/promocion-google-ads': '/servicios/agencia-de-google-ads',
   '/servicios/meta-ads-publicidad-redes-sociales': '/servicios/agencia-de-facebook-ads',

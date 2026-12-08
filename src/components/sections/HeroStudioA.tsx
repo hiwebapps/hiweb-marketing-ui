@@ -373,7 +373,7 @@ export function HeroStudioA({
                 : undefined;
 
               return (
-                <div key={slide.href} className={`hero-studio-a__card${index === 0 ? ' is-current' : ''}`}>
+                <div key={`${slide.href}-${slide.title}-${index}`} className={`hero-studio-a__card${index === 0 ? ' is-current' : ''}`}>
                   <a href={slide.href} className="hero-studio-a__card-media" aria-label={slide.title}>
                     <img
                       src={src}
