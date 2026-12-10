@@ -1,8 +1,7 @@
 import { randomKey } from './landingTemplate';
 
-function titled(title = '', description = '', opts?: { icon?: string; accent?: string; href?: string }) {
+function pillarCard(title = '', description = '', opts?: { icon?: string; accent?: string; href?: string }) {
   return {
-    _type: 'titledBlock',
     _key: randomKey(),
     title,
     description,
@@ -87,22 +86,22 @@ export function cityLandingTemplateSections(cityLabel: string): Array<Record<str
           description: 'Un solo equipo para todos tus canales.',
           tone: 'canvas',
           pillars: [
-            titled(`Presencia en ${cityLabel}`, `Conocemos el mercado local y operamos con un contacto claro.`, {
+            pillarCard(`Presencia en ${cityLabel}`, `Conocemos el mercado local y operamos con un contacto claro.`, {
               icon: 'globe',
               accent: 'orange',
               href: '/nosotros',
             }),
-            titled('Un solo equipo', 'SEO, Ads, web y CRM con una sola meta.', {
+            pillarCard('Un solo equipo', 'SEO, Ads, web y CRM con una sola meta.', {
               icon: 'users',
               accent: 'cyan',
               href: '/servicios',
             }),
-            titled('Google y la IA', 'Optimizamos para Google y para ChatGPT.', {
+            pillarCard('Google y la IA', 'Optimizamos para Google y para ChatGPT.', {
               icon: 'target',
               accent: 'purple',
               href: '/servicios/agencia-seo',
             }),
-            titled('Bilingües', 'Español e inglés. En remoto, con un solo contacto.', {
+            pillarCard('Bilingües', 'Español e inglés. En remoto, con un solo contacto.', {
               icon: 'layers',
               accent: 'green',
               href: '/nosotros',

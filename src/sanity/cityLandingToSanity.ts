@@ -44,8 +44,8 @@ function sectionToSanity(section: CityLandingSection): Record<string, unknown> |
         description: section.description,
         tone: section.tone ?? 'canvas',
         ctaLabel: section.ctaLabel,
+        // pillarGrid.cards uses an anonymous object (not titledBlock).
         pillars: section.pillars.map((pillar) => ({
-          _type: 'titledBlock',
           _key: randomKey(),
           title: pillar.title,
           description: pillar.description,
