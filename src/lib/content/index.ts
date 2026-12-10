@@ -42,6 +42,7 @@ import {
 } from './from-sanity';
 import { hydrateCityLanding, hydrateLanding, landingNeedsCatalogs } from './hydrate-landing';
 import { CITY_LANDING_FALLBACKS, cityLandingFallback } from '../../data/city-landings';
+import { CITY_LANDING_FALLBACKS_EN, cityLandingFallbackEn } from '../../data/city-landings/en';
 import { DEFAULT_CALENDAR, type CalendarPageCopy } from './calendar-page';
 import { DEFAULT_CONTACT, type ContactPageCopy } from './contact';
 import type {
@@ -412,35 +413,41 @@ async function withCityLandingCatalogs(page: CityLandingPage): Promise<CityLandi
   return hydrateCityLanding(page, { services, industries, cases, people });
 }
 
-export async function getCityLandings(): Promise<CityLandingPage[]> {
+export async function getCityLandings(locale: 'es' | 'en' = 'es'): Promise<CityLandingPage[]> {
+  const fallbacks = locale === 'en' ? CITY_LANDING_FALLBACKS_EN : CITY_LANDING_FALLBACKS;
   return withFallback(
     async () => {
-      const pages = await sanityCityLandings();
-      return pages.length ? pages : CITY_LANDING_FALLBACKS;
+      const pages = await sanityCityLandings(locale);
+      return pages.length ? pages : fallbacks;
     },
-    async () => CITY_LANDING_FALLBACKS,
+    async () => fallbacks,
     (items) => items.length === 0,
-  );
+  ).then((pages) => (locale === 'en' ? withEnglishContactLinks(pages) : pages));
 }
 
-export async function getCityLanding(slug: string): Promise<CityLandingPage | undefined> {
+export async function getCityLanding(
+  slug: string,
+  locale: 'es' | 'en' = 'es',
+): Promise<CityLandingPage | undefined> {
   const fromSanity = await withFallback(
     async () => {
-      const page = await sanityCityLanding(slug);
+      const page = await sanityCityLanding(slug, locale);
       if (!page) return null;
       return withCityLandingCatalogs(page);
     },
     async () => null,
     (item) => !item,
   );
-  if (fromSanity) return fromSanity;
-  const fallback = cityLandingFallback(slug);
-  return fallback ? withCityLandingCatalogs(fallback) : undefined;
+  if (fromSanity) return locale === 'en' ? withEnglishContactLinks(fromSanity) : fromSanity;
+  const fallback = locale === 'en' ? cityLandingFallbackEn(slug) : cityLandingFallback(slug);
+  if (!fallback) return undefined;
+  const hydrated = await withCityLandingCatalogs(fallback);
+  return locale === 'en' ? withEnglishContactLinks(hydrated) : hydrated;
 }
 
-export async function cityLandingStaticPaths() {
-  const pages = await getCityLandings();
-  const hydrated = await Promise.all(pages.map((page) => getCityLanding(page.slug || page.id)));
+export async function cityLandingStaticPaths(locale: 'es' | 'en' = 'es') {
+  const pages = await getCityLandings(locale);
+  const hydrated = await Promise.all(pages.map((page) => getCityLanding(page.slug || page.id, locale)));
   return hydrated
     .filter((entry): entry is CityLandingPage => Boolean(entry))
     .map((entry) => ({

@@ -46,6 +46,7 @@ export const GET: APIRoute = async ({ url, site }) => {
     englishPosts,
     landings,
     cityLandings,
+    englishCityLandings,
     englishAbout,
     creators,
   ] = await Promise.all([
@@ -59,6 +60,7 @@ export const GET: APIRoute = async ({ url, site }) => {
     getPosts('en'),
     getLandings(),
     getCityLandings(),
+    getCityLandings('en'),
     getAboutCopy('en'),
     loadCreators(),
   ]);
@@ -101,6 +103,9 @@ export const GET: APIRoute = async ({ url, site }) => {
     ...cityLandings
       .filter((item) => !item.seo?.noindex)
       .map((item) => `/estados/${item.slug || item.id}`),
+    ...englishCityLandings
+      .filter((item) => !item.seo?.noindex)
+      .map((item) => `/en/states/${item.slug || item.id}`),
   ].map((path) => urlXml(loc(origin, path)));
 
   const body = [

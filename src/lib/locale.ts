@@ -1,3 +1,4 @@
+import { CITY_LANDING_SLUG_PAIRS } from '../data/city-landings/en';
 import { EN_BLOG_SLUG, ES_BLOG_SLUG } from './blog-pairs';
 import { englishIndustrySlug, englishServiceSlug, spanishIndustrySlug, spanishServiceSlug } from './en-slugs';
 import { DEFAULT_ABOUT_EN_SLUG } from './page-meta';
@@ -9,6 +10,11 @@ export function localeFromPath(pathname: string): Locale {
 }
 
 function translateCatalogPath(bare: string, locale: Locale) {
+  const city = bare.match(/^\/(estados|states)\/([^/]+)\/?$/);
+  if (city) {
+    const slug = CITY_LANDING_SLUG_PAIRS[city[2]] ?? city[2];
+    return locale === 'en' ? `/states/${slug}` : `/estados/${slug}`;
+  }
   const match = bare.match(/^\/(servicios|services|industrias|industries|portafolio|success-stories)\/([^/]+)\/?$/);
   if (!match) return bare;
   const [, section, slug] = match;

@@ -638,10 +638,18 @@ export async function sanityLanding(slug: string): Promise<LandingPage | null> {
   return fetchOne(landingBySlugQuery, { slug }, mapLanding);
 }
 
-export async function sanityCityLandings(): Promise<CityLandingPage[]> {
-  return fetchList(cityLandingsQuery, mapCityLanding);
+export async function sanityCityLandings(locale: 'es' | 'en' = 'es'): Promise<CityLandingPage[]> {
+  const { data } = await loadQuery<Record<string, unknown>[]>({
+    query: cityLandingsQuery,
+    params: { locale },
+  });
+  if (!Array.isArray(data) || data.length === 0) return [];
+  return data.filter((item) => item?.id || item?.slug).map(mapCityLanding);
 }
 
-export async function sanityCityLanding(slug: string): Promise<CityLandingPage | null> {
-  return fetchOne(cityLandingBySlugQuery, { slug }, mapCityLanding);
+export async function sanityCityLanding(
+  slug: string,
+  locale: 'es' | 'en' = 'es',
+): Promise<CityLandingPage | null> {
+  return fetchOne(cityLandingBySlugQuery, { slug, locale }, mapCityLanding);
 }

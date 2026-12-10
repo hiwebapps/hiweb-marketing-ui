@@ -619,30 +619,29 @@ export const structure: StructureResolver = (S, context) => {
                     .items([
                       S.listItem()
                         .title('Mérida')
-                        .id('cityLanding-merida')
+                        .id('cityLanding-merida-pair')
                         .child(
-                          S.document()
-                            .schemaType('cityLanding')
-                            .documentId('cityLanding-merida')
-                            .title('Mérida'),
+                          S.list()
+                            .title('Mérida')
+                            .items(languageItems(S, 'cityLanding', 'cityLanding-merida', 'cityLanding-merida-en')),
                         ),
                       S.listItem()
                         .title('Monterrey')
-                        .id('cityLanding-monterrey')
+                        .id('cityLanding-monterrey-pair')
                         .child(
-                          S.document()
-                            .schemaType('cityLanding')
-                            .documentId('cityLanding-monterrey')
-                            .title('Monterrey'),
+                          S.list()
+                            .title('Monterrey')
+                            .items(
+                              languageItems(S, 'cityLanding', 'cityLanding-monterrey', 'cityLanding-monterrey-en'),
+                            ),
                         ),
                       S.listItem()
                         .title('Cancún')
-                        .id('cityLanding-cancun')
+                        .id('cityLanding-cancun-pair')
                         .child(
-                          S.document()
-                            .schemaType('cityLanding')
-                            .documentId('cityLanding-cancun')
-                            .title('Cancún'),
+                          S.list()
+                            .title('Cancún')
+                            .items(languageItems(S, 'cityLanding', 'cityLanding-cancun', 'cityLanding-cancun-en')),
                         ),
                     ]),
                 ),

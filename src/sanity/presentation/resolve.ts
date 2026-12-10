@@ -154,7 +154,11 @@ export const resolve: PresentationPluginOptions['resolve'] = {
     },
     {
       route: '/estados/:slug',
-      filter: `_type == "cityLanding" && slug.current == $slug`,
+      filter: `_type == "cityLanding" && slug.current == $slug && coalesce(locale, "es") == "es"`,
+    },
+    {
+      route: '/en/states/:slug',
+      filter: `_type == "cityLanding" && slug.current == $slug && coalesce(locale, "es") == "en"`,
     },
   ]),
   locations: {
@@ -321,16 +325,25 @@ export const resolve: PresentationPluginOptions['resolve'] = {
       }),
     }),
     cityLanding: defineLocations({
-      select: { title: 'title', slug: 'slug.current' },
-      resolve: (doc) => ({
-        locations: [
-          {
-            title: doc?.title || 'Landing ciudad',
-            href: doc?.slug ? `/estados/${doc.slug}` : '/',
-          },
-          { title: 'Inicio', href: '/' },
-        ],
-      }),
+      select: { title: 'title', slug: 'slug.current', locale: 'locale', id: '_id' },
+      resolve: (doc) => {
+        const english = doc?.locale === 'en' || Boolean(doc?.id?.endsWith('-en'));
+        return {
+          locations: [
+            {
+              title: doc?.title || 'Landing ciudad',
+              href: doc?.slug
+                ? english
+                  ? `/en/states/${doc.slug}`
+                  : `/estados/${doc.slug}`
+                : english
+                  ? '/en'
+                  : '/',
+            },
+            { title: english ? 'Home' : 'Inicio', href: english ? '/en' : '/' },
+          ],
+        };
+      },
     }),
     siteSettings: defineLocations({
       select: { title: 'siteTitle' },

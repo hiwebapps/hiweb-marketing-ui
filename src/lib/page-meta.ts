@@ -66,7 +66,7 @@ export function pagePath(type: string, id: string, doc: { locale?: string; slug?
   if (type === 'caseStudy' && slug) return english ? `/en/success-stories/${slug}` : `/portafolio/${slug}`;
   if (type === 'post' && slug) return english ? `/en/blogs/${slug}` : `/blog/${slug}`;
   if (type === 'landingPage' && slug) return `/${slug}`;
-  if (type === 'cityLanding' && slug) return `/estados/${slug}`;
+  if (type === 'cityLanding' && slug) return english ? `/en/states/${slug}` : `/estados/${slug}`;
   if (type === 'industriesIndex') return english ? '/en/industries' : '/industrias';
   if (type === 'servicesIndex') return english ? '/en/services' : '/servicios';
   if (type === 'blogIndex') return english ? '/en/blogs' : '/blog';

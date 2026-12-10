@@ -23,6 +23,9 @@ export const CITY_LANDING_IDS = {
   merida: 'cityLanding-merida',
   monterrey: 'cityLanding-monterrey',
   cancun: 'cityLanding-cancun',
+  meridaEn: 'cityLanding-merida-en',
+  monterreyEn: 'cityLanding-monterrey-en',
+  cancunEn: 'cityLanding-cancun-en',
 } as const;
 
 export const cityLanding = defineType({
@@ -32,6 +35,21 @@ export const cityLanding = defineType({
   icon: PinIcon,
   groups: seoGroups,
   fields: [
+    defineField({
+      name: 'locale',
+      title: 'Idioma',
+      type: 'string',
+      group: 'content',
+      options: {
+        list: [
+          { title: 'Español', value: 'es' },
+          { title: 'English', value: 'en' },
+        ],
+        layout: 'radio',
+      },
+      initialValue: 'es',
+      validation: (rule) => rule.required(),
+    }),
     defineField({
       name: 'title',
       title: 'Nombre interno',
@@ -52,16 +70,25 @@ export const cityLanding = defineType({
       title: 'Slug',
       type: 'slug',
       group: 'content',
-      description: 'La página queda en /estados/<slug>.',
+      description: 'Español: /estados/<slug>. English: /en/states/<slug>.',
       options: { source: 'title', maxLength: 96 },
       validation: (rule) =>
-        rule.required().custom((value) => {
+        rule.required().custom(async (value, context) => {
           const current = value?.current;
           if (!current) return 'El slug es obligatorio';
           if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(current)) {
             return 'Solo minúsculas, números y guiones.';
           }
-          return true;
+          const document = context.document;
+          if (!document) return true;
+          const id = String(document._id ?? '').replace(/^drafts\./, '');
+          const locale = (document as { locale?: string }).locale ?? 'es';
+          const client = context.getClient({ apiVersion: '2024-01-01' });
+          const count = await client.fetch(
+            `count(*[_type == "cityLanding" && slug.current == $slug && coalesce(locale, "es") == $locale && !(_id in [$id, $draftId])])`,
+            { slug: current, locale, id, draftId: `drafts.${id}` },
+          );
+          return count === 0 || 'Ya hay una landing con este slug en este idioma';
         }),
     }),
     defineField({
@@ -77,10 +104,17 @@ export const cityLanding = defineType({
     ...seoFields,
   ],
   preview: {
-    select: { title: 'title', city: 'city', slug: 'slug.current' },
-    prepare: ({ title, city, slug }) => ({
-      title: title || city || 'Landing ciudad',
-      subtitle: slug ? `/estados/${slug}` : 'Sin slug',
-    }),
+    select: { title: 'title', city: 'city', slug: 'slug.current', locale: 'locale' },
+    prepare: ({ title, city, slug, locale }) => {
+      const english = locale === 'en';
+      return {
+        title: title || city || 'Landing ciudad',
+        subtitle: slug
+          ? `${english ? 'English' : 'Español'} · ${english ? `/en/states/${slug}` : `/estados/${slug}`}`
+          : english
+            ? 'English'
+            : 'Español',
+      };
+    },
   },
 });

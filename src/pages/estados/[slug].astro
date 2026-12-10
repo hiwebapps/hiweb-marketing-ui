@@ -4,6 +4,7 @@ export const prerender = true;
 import Layout from '../../layouts/Layout.astro';
 import CitySectionRenderer from '../../components/content/CitySectionRenderer.astro';
 import { cityLandingStaticPaths, getIndustries } from '../../lib/content';
+import { CITY_LANDING_SLUG_PAIRS } from '../../data/city-landings/en';
 import { notFound, resolveEntry } from '../../lib/content/resolve-entry';
 import { breadcrumbSchema, faqSchema } from '../../lib/schema';
 import type { CityLandingPage } from '../../lib/content/types';
@@ -13,7 +14,7 @@ import '../../components/sections/TeamGrid.css';
 import '../../components/sections/MetricsBand.css';
 
 export async function getStaticPaths() {
-	return cityLandingStaticPaths();
+	return cityLandingStaticPaths('es');
 }
 
 interface Props {
@@ -21,12 +22,13 @@ interface Props {
 }
 
 const slug = Astro.params.slug;
-const entry = await resolveEntry<CityLandingPage>(Astro.props.entry, slug, cityLandingStaticPaths);
+const entry = await resolveEntry<CityLandingPage>(Astro.props.entry, slug, () => cityLandingStaticPaths('es'));
 if (!entry) return notFound();
-const industries = await getIndustries();
+const industries = await getIndustries('es');
 const industryName = Object.fromEntries(industries.map((item) => [item.id, item.data.nombre]));
 const sections = entry.sections.filter((section) => !section.hidden);
 const faqs = sections.flatMap((section) => (section._type === 'faqSection' ? section.items : []));
+const englishSlug = CITY_LANDING_SLUG_PAIRS[entry.slug] ?? entry.slug;
 ---
 
 <Layout
@@ -35,6 +37,7 @@ const faqs = sections.flatMap((section) => (section._type === 'faqSection' ? sec
 	ogImage={entry.seo?.ogImage}
 	noindex={entry.seo?.noindex}
 	canonical={entry.seo?.canonicalPath ?? `/estados/${entry.slug}`}
+	alternates={{ es: `/estados/${entry.slug}`, en: `/en/states/${englishSlug}` }}
 	jsonLd={[
 		breadcrumbSchema([
 			{ name: 'Inicio', href: '/' },

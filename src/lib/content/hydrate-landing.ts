@@ -1,4 +1,4 @@
-import { CITY_HERO_CASES } from '../../data/city-landings';
+import { CITY_HERO_CASES } from '../../data/city-landings/hero-cases';
 import type {
   CaseRecord,
   CityLandingPage,

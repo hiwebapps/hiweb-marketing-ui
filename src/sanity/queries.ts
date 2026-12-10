@@ -256,6 +256,7 @@ const navPagePath = /* groq */ `{
     _type == "post" && defined(slug.current) && (locale == "en" || _id match "*-en") => "/en/blogs/" + slug.current,
     _type == "post" && defined(slug.current) => "/blog/" + slug.current,
     _type == "landingPage" && defined(slug.current) => "/" + slug.current,
+    _type == "cityLanding" && defined(slug.current) && (locale == "en" || _id match "*-en") => "/en/states/" + slug.current,
     _type == "cityLanding" && defined(slug.current) => "/estados/" + slug.current,
     _type == "industriesIndex" && (locale == "en" || _id match "*-en") => "/en/industries",
     _type == "industriesIndex" => "/industrias",
@@ -1182,22 +1183,28 @@ export const landingBySlugQuery = defineQuery(`*[
 }`);
 
 export const cityLandingsQuery = defineQuery(`*[
-  _type == "cityLanding" && defined(slug.current)
+  _type == "cityLanding" &&
+  defined(slug.current) &&
+  coalesce(locale, select(_id match "*-en" => "en", "es")) == $locale
 ] | order(title asc) {
   "id": slug.current,
   title,
   city,
   "slug": slug.current,
+  "locale": coalesce(locale, select(_id match "*-en" => "en", "es")),
   ${seoProjection}
 }`);
 
 export const cityLandingBySlugQuery = defineQuery(`*[
-  _type == "cityLanding" && slug.current == $slug
+  _type == "cityLanding" &&
+  slug.current == $slug &&
+  coalesce(locale, select(_id match "*-en" => "en", "es")) == $locale
 ][0]{
   "id": slug.current,
   title,
   city,
   "slug": slug.current,
+  "locale": coalesce(locale, select(_id match "*-en" => "en", "es")),
   sections[]{
     ...,
     image ${imageProjection},
