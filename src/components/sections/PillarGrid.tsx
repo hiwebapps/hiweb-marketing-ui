@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react';
+import { PROCESS_ICON_MEDIA, type ProcessIconName } from '../icons/ProcessIcons';
 import { PillarIcon, PILLAR_ICON_NAMES } from '../icons/PillarIcons';
 import { Badge } from '../ui';
 import { SectionBand } from './primitives/SectionBand';
@@ -91,10 +92,21 @@ export function PillarGrid({
           const icon = pillar.icon ?? PILLAR_ICON_NAMES[index % PILLAR_ICON_NAMES.length];
           const accent = pillar.accent ?? DEFAULT_ACCENTS[index % DEFAULT_ACCENTS.length];
           const href = pillar.href;
+          const fileIcon = icon.startsWith('http') || icon.startsWith('/');
+          const ProcessGlyph =
+            !fileIcon && icon in PROCESS_ICON_MEDIA
+              ? PROCESS_ICON_MEDIA[icon as ProcessIconName]
+              : null;
           const inner = (
             <>
               <span className="pillar-card__icon">
-                <PillarIcon name={icon} />
+                {fileIcon ? (
+                  <img src={icon} alt="" decoding="async" loading="lazy" />
+                ) : ProcessGlyph ? (
+                  <ProcessGlyph />
+                ) : (
+                  <PillarIcon name={icon} />
+                )}
               </span>
               <h3 className="mt-5 font-sans text-lg font-semibold tracking-tight text-ink">
                 {pillar.title}

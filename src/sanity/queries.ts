@@ -618,7 +618,7 @@ const aboutSectionsProjection = /* groq */ `
       eyebrow,
       title,
       description,
-      pillars[]{ title, description, icon, accent, href }
+      pillars[]{ title, description, ${processIconField}, accent, href }
     },
     _type == "aboutProcess" => {
       eyebrow,
@@ -688,7 +688,7 @@ export const aboutPageQuery = defineQuery(`*[_type == "aboutPage" && _id == $id]
   "historyImageBottom": sections[_type == "aboutHistory"][0].imageBottom ${imageProjection},
   "pillarsEyebrow": coalesce(sections[_type == "aboutPillars"][0].eyebrow, pillarsEyebrow),
   "pillarsTitle": coalesce(sections[_type == "aboutPillars"][0].title, pillarsTitle),
-  "pillars": coalesce(sections[_type == "aboutPillars"][0].pillars[]{ title, description, icon, accent, href }, pillars[]{ title, description, icon, accent, href }),
+  "pillars": coalesce(sections[_type == "aboutPillars"][0].pillars[]{ title, description, ${processIconField}, accent, href }, pillars[]{ title, description, ${processIconField}, accent, href }),
   "processEyebrow": coalesce(sections[_type == "aboutProcess"][0].eyebrow, processEyebrow),
   "processTitle": coalesce(sections[_type == "aboutProcess"][0].title, processTitle),
   "processDescription": coalesce(sections[_type == "aboutProcess"][0].description, processDescription),
@@ -1158,7 +1158,7 @@ export const landingBySlugQuery = defineQuery(`*[
     cta{ label, href },
     primaryCta{ label, href },
     secondaryCta{ label, href },
-    pillars[]{ title, description, icon, accent, href },
+    pillars[]{ title, description, ${processIconField}, accent, href },
     phases[]{ index, title, description, ${processIconField} },
     ${instagramPhoneProjection},
     metrics[]{ valor, label, prefix, suffix, decimals, antes, despues },
@@ -1211,7 +1211,7 @@ export const cityLandingBySlugQuery = defineQuery(`*[
     cta{ label, href },
     primaryCta{ label, href },
     secondaryCta{ label, href },
-    pillars[]{ title, description, icon, accent, href },
+    pillars[]{ title, description, ${processIconField}, accent, href },
     phases[]{ index, title, description, ${processIconField} },
     metrics[]{ valor, label, prefix, suffix, decimals, antes, despues },
     items[]{ question, answer },

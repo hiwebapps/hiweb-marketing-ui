@@ -9,7 +9,8 @@ import { ThLargeIcon } from '@sanity/icons/ThLarge';
 import { TrendUpwardIcon } from '@sanity/icons/TrendUpward';
 import { UsersIcon } from '@sanity/icons/Users';
 import { defineArrayMember, defineField, defineType } from 'sanity';
-import { headingTitleField, headingWidthField, imageWithAlt, withVisibility } from '../shared';
+import { PROCESS_ICON_MEDIA } from '../../../components/icons/ProcessIcons';
+import { headingTitleField, headingWidthField, imageWithAlt, processIconFields, withVisibility } from '../shared';
 import { instagramPhone } from './instagramPhone';
 
 const TONE_OPTIONS = [
@@ -158,21 +159,7 @@ export const pillarGrid = defineType({
           fields: [
             defineField({ name: 'title', title: 'Título', type: 'string', validation: (rule) => rule.required() }),
             defineField({ name: 'description', title: 'Descripción', type: 'text', rows: 3, validation: (rule) => rule.required() }),
-            defineField({
-              name: 'icon',
-              title: 'Icono',
-              type: 'string',
-              options: {
-                list: [
-                  { title: 'Users', value: 'users' },
-                  { title: 'Globe', value: 'globe' },
-                  { title: 'Target', value: 'target' },
-                  { title: 'Check', value: 'check' },
-                  { title: 'Layers', value: 'layers' },
-                  { title: 'Workflow', value: 'workflow' },
-                ],
-              },
-            }),
+            ...processIconFields(),
             defineField({
               name: 'accent',
               title: 'Acento',
@@ -188,7 +175,17 @@ export const pillarGrid = defineType({
             }),
             defineField({ name: 'href', title: 'URL (opcional)', type: 'string' }),
           ],
-          preview: { select: { title: 'title', subtitle: 'description' } },
+          preview: {
+            select: { title: 'title', subtitle: 'description', icon: 'icon' },
+            prepare: ({ title, subtitle, icon }: { title?: string; subtitle?: string; icon?: string }) => ({
+              title: title || 'Pilar',
+              subtitle,
+              media:
+                icon && icon in PROCESS_ICON_MEDIA
+                  ? PROCESS_ICON_MEDIA[icon as keyof typeof PROCESS_ICON_MEDIA]
+                  : undefined,
+            }),
+          },
         }),
       ],
       validation: (rule) => rule.min(2).max(6),
