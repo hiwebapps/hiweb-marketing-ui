@@ -70,6 +70,8 @@ export const onRequest = defineMiddleware(async (context, next) => {
     path.startsWith('/en/success-stories/') ||
     path.startsWith('/en/services/') ||
     path.startsWith('/en/industries/') ||
+    path === '/en/states' ||
+    path.startsWith('/en/states/') ||
     path === '/en/blogs' ||
     path.startsWith('/en/blogs/') ||
     path === '/en/terms' ||
