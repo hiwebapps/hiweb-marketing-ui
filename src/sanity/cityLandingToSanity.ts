@@ -6,6 +6,21 @@ function cta(label?: string, href?: string) {
   return { _type: 'cta' as const, label, href };
 }
 
+/** Studio FAQ answers are Portable Text arrays, not plain strings. */
+function answerToBlocks(answer: unknown) {
+  if (Array.isArray(answer)) return answer;
+  const text = typeof answer === 'string' ? answer : '';
+  return [
+    {
+      _type: 'block',
+      _key: randomKey(),
+      style: 'normal',
+      markDefs: [],
+      children: [{ _type: 'span', _key: randomKey(), text, marks: [] }],
+    },
+  ];
+}
+
 function sectionToSanity(section: CityLandingSection): Record<string, unknown> | null {
   const key = randomKey();
   switch (section._type) {
@@ -141,7 +156,7 @@ function sectionToSanity(section: CityLandingSection): Record<string, unknown> |
           _type: 'faqItem',
           _key: randomKey(),
           question: item.question,
-          answer: item.answer,
+          answer: answerToBlocks(item.answer),
         })),
       };
     case 'finalCta':

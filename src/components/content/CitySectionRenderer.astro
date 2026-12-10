@@ -2,6 +2,9 @@
 import SectionRenderer from './SectionRenderer.astro';
 import IndustryTabs from '../sections/IndustryTabs.astro';
 import { HeroStudioA } from '../sections/HeroStudioA';
+import { FaqSection } from '../sections/FaqSection';
+import { ProcessPhases } from '../sections/ProcessPhases';
+import { TeamGrid, type TeamMember } from '../sections/TeamGrid';
 import type { CityLandingSection } from '../../lib/content/types';
 
 interface Props {
@@ -59,6 +62,41 @@ function heroCardImage(src: string): string {
 			ctaLabel: tab.cta?.label,
 			ctaHref: tab.cta?.href,
 		}))}
+	/>
+) : section._type === 'processPhases' ? (
+	<ProcessPhases
+		client:visible
+		eyebrow={section.eyebrow}
+		title={section.title}
+		description={section.description}
+		tone={section.tone}
+		phases={section.phases}
+		headingWidth={section.headingWidth}
+		align="center"
+	/>
+) : section._type === 'faqSection' ? (
+	<FaqSection
+		client:visible
+		eyebrow={section.eyebrow}
+		title={section.title}
+		description={section.description}
+		tone={section.tone}
+		items={section.items}
+		withSchema={false}
+		headingWidth={section.headingWidth}
+		columns={2}
+	/>
+) : section._type === 'teamGrid' ? (
+	<TeamGrid
+		client:visible
+		slider
+		eyebrow={section.eyebrow}
+		title={section.title}
+		description={section.description}
+		ctaLabel={section.cta?.label}
+		ctaHref={section.cta?.href}
+		members={(section.people as TeamMember[]).slice(0, section.limit ?? 4)}
+		headingWidth={section.headingWidth}
 	/>
 ) : (
 	<SectionRenderer section={section} industryName={industryName} />
