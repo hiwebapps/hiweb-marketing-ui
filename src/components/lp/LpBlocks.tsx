@@ -339,7 +339,7 @@ export function ServiceSystem(section: Extract<LpSection, { _type: 'serviceSyste
       <div className="lp-service-intro">
         <div>
           <Badge variant="purple">{section.eyebrow}</Badge>
-          <h2 className="hw-section-title mt-4 text-ink" data-split="">
+          <h2 className="hw-section-title mt-4 text-ink">
             <HeadingText text={section.title} />
           </h2>
         </div>

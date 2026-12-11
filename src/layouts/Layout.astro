@@ -120,6 +120,38 @@ const jsonLdItems = rawJsonLd.map((item) => {
 		{trackVisits && (
 			<script is:inline define:vars={{ GTM_ID, CLARITY_ID, CLARITY_EARLY }}>
 				(function() {
+					// GTM Custom HTML sometimes emits google_tag_manager.GTM-XXXX.onHtmlSuccess.
+					// The hyphen parses as subtraction (GTM - XXXX), so expose the suffix as a
+					// window getter that resolves to the real container object.
+					(function shimGtmHyphenId(id) {
+						var dash = String(id || '').indexOf('-');
+						if (dash < 0) return;
+						var suffix = id.slice(dash + 1);
+						if (!suffix) return;
+						var noop = {
+							onHtmlSuccess: function () {},
+							onHtmlFailure: function () {},
+						};
+						function container() {
+							var root = window.google_tag_manager;
+							return (root && root[id]) || noop;
+						}
+						function defineAlias(name) {
+							if (!name) return;
+							try {
+								Object.defineProperty(window, name, {
+									configurable: true,
+									enumerable: false,
+									get: container,
+								});
+							} catch (e) {
+								try { window[name] = container(); } catch (e2) {}
+							}
+						}
+						defineAlias(suffix);
+						defineAlias(suffix.toLowerCase());
+					})(GTM_ID);
+
 					// The thank-you pixel calls measure('lead_created') without an id.
 					// Reuse the id stored at submit so OpenAI collapses it with the server event.
 					var oaiqCurrent = window.oaiq;
@@ -168,7 +200,7 @@ const jsonLdItems = rawJsonLd.map((item) => {
 						if (loaded) return;
 						loaded = true;
 						['scroll', 'touchstart', 'pointerdown', 'keydown'].forEach(function(ev) {
-							window.removeEventListener(ev, loadAnalytics, { passive: true });
+							window.removeEventListener(ev, scheduleAnalytics, { passive: true });
 						});
 
 						(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -180,8 +212,13 @@ const jsonLdItems = rawJsonLd.map((item) => {
 						loadClarity();
 					}
 
+					// Yield past the current input so GTM parse/eval does not inflate INP.
+					function scheduleAnalytics() {
+						window.setTimeout(loadAnalytics, 0);
+					}
+
 					['scroll', 'touchstart', 'pointerdown', 'keydown'].forEach(function(ev) {
-						window.addEventListener(ev, loadAnalytics, { passive: true, once: true });
+						window.addEventListener(ev, scheduleAnalytics, { passive: true, once: true });
 					});
 					// Load once the page is idle so quick visits still count; a fixed
 					// 5 s delay lost every visit that left without touching the page.
@@ -285,24 +322,32 @@ const jsonLdItems = rawJsonLd.map((item) => {
 			import { captureAttribution } from '../lib/attribution';
 
 			captureAttribution();
-
-			function loadMotion() {
-				['scroll', 'touchstart', 'pointerdown', 'keydown'].forEach((ev) => {
-					window.removeEventListener(ev, loadMotion, { passive: true } as EventListenerOptions);
-				});
-				import('../scripts/motion').then((m) => {
-					m.initMotion();
-				});
-			}
-
-			['scroll', 'touchstart', 'pointerdown', 'keydown'].forEach((ev) => {
-				window.addEventListener(ev, loadMotion, { passive: true, once: true });
-			});
-			if ('requestIdleCallback' in window) {
-				window.requestIdleCallback(loadMotion, { timeout: 4000 });
-			} else {
-				window.setTimeout(loadMotion, 4000);
-			}
 		</script>
+		{!bare && (
+			<script>
+				function loadMotion() {
+					['scroll', 'touchstart', 'pointerdown', 'keydown'].forEach((ev) => {
+						window.removeEventListener(ev, scheduleMotion, { passive: true } as EventListenerOptions);
+					});
+					import('../scripts/motion').then((m) => {
+						m.initMotion();
+					});
+				}
+
+				// Keep GSAP off the input handler so the first tap stays responsive.
+				function scheduleMotion() {
+					window.setTimeout(loadMotion, 0);
+				}
+
+				['scroll', 'touchstart', 'pointerdown', 'keydown'].forEach((ev) => {
+					window.addEventListener(ev, scheduleMotion, { passive: true, once: true });
+				});
+				if ('requestIdleCallback' in window) {
+					window.requestIdleCallback(loadMotion, { timeout: 4000 });
+				} else {
+					window.setTimeout(loadMotion, 4000);
+				}
+			</script>
+		)}
 	</body>
 </html>

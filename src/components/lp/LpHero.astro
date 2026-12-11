@@ -1,6 +1,5 @@
 ---
 import type { LpHeroSection } from '../../lib/content/lp-types';
-import { Button } from '../ui';
 import '../sections/HeroStudioA.css';
 import './lp.css';
 
@@ -10,6 +9,9 @@ interface Props {
 
 const { section } = Astro.props;
 const videoSrc = section.videoUrl || (import.meta.env.DEV ? '/videos/lp-hero.webm' : '');
+// Plain HTML CTAs: LpChrome already handles [data-lead]. Avoid two React islands in the hero.
+const ctaClass =
+	'ui-btn-popup inline-flex h-[50px] items-center justify-center gap-2 rounded-full px-6 font-display text-base font-semibold tracking-wide focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink';
 ---
 
 <section class="lp-hero">
@@ -20,8 +22,17 @@ const videoSrc = section.videoUrl || (import.meta.env.DEV ? '/videos/lp-hero.web
 			<h1 class="hero-studio-a__title">{section.title}</h1>
 			<p class="mt-5 !text-lg !leading-relaxed !text-white/70">{section.description}</p>
 			<div class="mt-8 flex flex-wrap items-center gap-3">
-				<Button type="button" variant="primary" size="md" data-lead="" client:load>{section.primaryLabel}</Button>
-				<Button href={section.whatsappHref} variant="secondary" size="md" className="no-underline" target="_blank" rel="noopener noreferrer" client:load>{section.secondaryLabel}</Button>
+				<button type="button" class:list={[ctaClass, 'bg-canvas text-ink hover:bg-canvas/90']} data-lead="">
+					{section.primaryLabel}
+				</button>
+				<a
+					href={section.whatsappHref}
+					class:list={[ctaClass, 'border border-white/35 bg-transparent text-white no-underline hover:bg-white/10']}
+					target="_blank"
+					rel="noopener noreferrer"
+				>
+					{section.secondaryLabel}
+				</a>
 			</div>
 			{section.trust ? (
 				<p class="mt-8 flex flex-col items-start gap-4 text-sm leading-snug text-white/80">
