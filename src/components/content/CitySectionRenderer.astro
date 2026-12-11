@@ -3,6 +3,7 @@ import SectionRenderer from './SectionRenderer.astro';
 import IndustryTabs from '../sections/IndustryTabs.astro';
 import { HeroStudioA } from '../sections/HeroStudioA';
 import { FaqSection } from '../sections/FaqSection';
+import { MetricsBand } from '../sections/MetricsBand';
 import { ProcessPhases } from '../sections/ProcessPhases';
 import { TeamGrid, type TeamMember } from '../sections/TeamGrid';
 import type { CityLandingSection } from '../../lib/content/types';
@@ -11,9 +12,30 @@ interface Props {
 	section: CityLandingSection;
 	industryName?: Record<string, string>;
 	groupName?: string;
+	city?: string;
+	locale?: 'es' | 'en';
 }
 
-const { section, industryName = {}, groupName = 'industry-tabs' } = Astro.props;
+const { section, industryName = {}, groupName = 'industry-tabs', city = '', locale = 'es' } = Astro.props;
+
+const REGION_LABEL: Record<string, { es: string; en: string }> = {
+	mérida: { es: 'Yucatán', en: 'Yucatán' },
+	merida: { es: 'Yucatán', en: 'Yucatán' },
+	monterrey: { es: 'Nuevo León', en: 'Nuevo León' },
+	cancún: { es: 'Quintana Roo', en: 'Quintana Roo' },
+	cancun: { es: 'Quintana Roo', en: 'Quintana Roo' },
+};
+
+const cityKey = city
+	.normalize('NFD')
+	.replace(/[\u0300-\u036f]/g, '')
+	.toLowerCase()
+	.trim();
+const regionLabel =
+	REGION_LABEL[city.toLowerCase()]?.[locale] ||
+	REGION_LABEL[cityKey]?.[locale] ||
+	(locale === 'en' ? 'Region' : 'Ciudad');
+const agencyLabel = 'Hiweb';
 
 function heroCardImage(src: string): string {
 	if (!src || !src.includes('cdn.sanity.io')) return src;
@@ -96,6 +118,29 @@ function heroCardImage(src: string): string {
 		ctaLabel={section.cta?.label}
 		ctaHref={section.cta?.href}
 		members={(section.people as TeamMember[]).slice(0, section.limit ?? 4)}
+		headingWidth={section.headingWidth}
+	/>
+) : section._type === 'metricsBand' ? (
+	<MetricsBand
+		client:visible
+		layout="split"
+		regionLabel={regionLabel}
+		agencyLabel={agencyLabel}
+		eyebrow={section.eyebrow}
+		title={section.title}
+		description={section.description}
+		primaryLabel={section.primaryCta?.label}
+		primaryHref={section.primaryCta?.href}
+		secondaryLabel={section.secondaryCta?.label}
+		secondaryHref={section.secondaryCta?.href}
+		metrics={section.metrics.map((metric) => ({
+			valor: metric.valor,
+			label: metric.label,
+			prefix: metric.prefix,
+			suffix: metric.suffix,
+			decimals: metric.decimals,
+			detail: metric.antes && metric.despues ? `${metric.antes} → ${metric.despues}` : undefined,
+		}))}
 		headingWidth={section.headingWidth}
 	/>
 ) : (

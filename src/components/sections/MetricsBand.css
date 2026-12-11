@@ -102,6 +102,106 @@
   line-height: 1.45;
 }
 
+/* City landings: region stats vs Hiweb stats */
+.metrics-band--split {
+  --metrics-card-bg: color-mix(in srgb, var(--color-canvas) 7%, transparent);
+  --metrics-card-border: color-mix(in srgb, var(--color-canvas) 16%, transparent);
+}
+
+.metrics-band--split .metrics-band__title {
+  color: var(--color-canvas);
+}
+
+.metrics-band--split .metrics-band__lead {
+  color: color-mix(in srgb, var(--color-canvas) 72%, transparent);
+}
+
+.metrics-band__groups {
+  display: grid;
+  gap: 1.35rem;
+  min-width: 0;
+}
+
+.metrics-band__group-label {
+  margin: 0 0 0.65rem;
+  color: color-mix(in srgb, var(--color-canvas) 58%, transparent);
+  font-family: var(--font-sans, Inter, system-ui, sans-serif);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.metrics-band__cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.metrics-band__card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  min-height: 100%;
+  padding: 1.15rem 1.2rem 1.2rem;
+  border-radius: 1rem;
+  background: var(--metrics-card-bg);
+  border: 1px solid var(--metrics-card-border);
+}
+
+.metrics-band__card .metrics-band__value {
+  font-size: clamp(2.1rem, 4.2vw, 3.1rem);
+}
+
+.metrics-band__card--city[data-accent='orange'] .metrics-band__value {
+  color: var(--color-accent-orange);
+}
+
+.metrics-band__card--city[data-accent='cyan'] .metrics-band__value {
+  color: var(--color-accent-cyan);
+}
+
+.metrics-band__card--agency {
+  border-color: color-mix(in srgb, var(--color-accent-orange) 45%, transparent);
+  background:
+    linear-gradient(var(--metrics-card-bg), var(--metrics-card-bg)) padding-box,
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--color-accent-orange) 70%, transparent),
+      color-mix(in srgb, var(--color-accent-orange) 15%, transparent)
+    )
+    border-box;
+  border: 1px solid transparent;
+}
+
+.metrics-band__card--agency .metrics-band__value {
+  color: var(--color-accent-lime);
+}
+
+.metrics-band__card-copy {
+  margin: 0;
+  color: color-mix(in srgb, var(--color-canvas) 88%, transparent);
+  font-family: var(--font-sans, Inter, system-ui, sans-serif);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.metrics-band__source {
+  margin: auto 0 0;
+  padding-top: 0.35rem;
+  color: color-mix(in srgb, var(--color-canvas) 48%, transparent);
+  font-family: var(--font-sans, Inter, system-ui, sans-serif);
+  font-size: 0.68rem;
+  line-height: 1.35;
+}
+
+.metrics-band--split .metrics-band__detail {
+  color: color-mix(in srgb, var(--color-canvas) 62%, transparent);
+}
+
 @media (max-width: 900px) {
   .metrics-band__inner {
     grid-template-columns: 1fr;
@@ -126,6 +226,10 @@
 
   .metrics-band__item:last-child {
     border-bottom: none;
+  }
+
+  .metrics-band__cards {
+    grid-template-columns: 1fr;
   }
 
   .metrics-band__actions {

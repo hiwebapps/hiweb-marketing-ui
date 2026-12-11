@@ -102,16 +102,27 @@ export default defineConfig({
   vite: {
     plugins: [gsapSsrStubPlugin(), tailwindcss()],
     resolve: {
-      dedupe: ['react', 'react-dom'],
+      // Dev hydrates many React islands; without a single React instance,
+      // @gsap/react triggers "Invalid hook call" and the island renders empty.
+      dedupe: ['react', 'react-dom', 'react/jsx-runtime', 'react/jsx-dev-runtime'],
     },
     ssr: {
-      noExternal: ['gsap'],
+      noExternal: ['gsap', '@gsap/react'],
     },
     // Rolldown's dep optimizer cannot read styled-components / Sanity CJS
     // named exports, so `astro dev` dies before it listens. Production builds
     // do not use this prebundle step.
     optimizeDeps: {
-      include: ['react', 'react-dom', 'react-dom/client', 'react/jsx-runtime'],
+      include: [
+        'react',
+        'react-dom',
+        'react-dom/client',
+        'react/jsx-runtime',
+        'react/jsx-dev-runtime',
+        '@gsap/react',
+        'gsap',
+        'gsap/ScrollTrigger',
+      ],
       exclude: ['styled-components', '@sanity/ui', 'sanity', '@sanity/visual-editing'],
     },
   },
